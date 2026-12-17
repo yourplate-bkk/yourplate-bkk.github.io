@@ -203,7 +203,7 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .ldr{display:flex;align-items:center;gap:10px;opacity:0;animation:ypUp .6s ease 1.2s forwards}
 .ldr i{width:60px;height:1px;background:var(--line)}
 .ldr b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.ldl{position:relative;height:52px;width:min(300px,84vw);text-align:center}
+.ldl{position:relative;height:80px;width:min(300px,84vw);text-align:center}
 .ldl p{position:absolute;inset:0;margin:0;font-size:16px;font-weight:300;line-height:1.55;color:var(--muted);opacity:0;animation:ypCycle 7.5s ease infinite}
 .ldl p:nth-child(1){animation-delay:1.4s}.ldl p:nth-child(2){animation-delay:3.9s}.ldl p:nth-child(3){animation-delay:6.4s}
 .ldd{display:flex;gap:6px}
@@ -214,11 +214,6 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 @keyframes ypWave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}}
 @keyframes ypCycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes ypBlink{50%{opacity:.8}}
-.tick{height:30px;border-bottom:1px solid var(--line);display:flex;align-items:center;overflow:hidden;white-space:nowrap;background:var(--bg)}
-.tick .trk{display:inline-flex;gap:30px;padding-left:100%;animation:ypRun 26s linear infinite;font:400 11px/1 "Marcellus","Anuphan",serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brand)}
-.tick .trk:lang(th){letter-spacing:.06em;font-size:12px}
-.tick em{font-style:normal;color:var(--gold);letter-spacing:0}
-@keyframes ypRun{to{transform:translateX(-100%)}}
 .btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);animation:ypNudge 6s ease-in-out infinite;cursor:pointer}
 .btab svg{width:15px;height:15px;transform:rotate(270deg);animation:ypRing 6s ease-in-out infinite}
 @keyframes ypNudge{0%,88%,100%{right:0}92%{right:4px}96%{right:0}}
@@ -228,13 +223,13 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .bsh .in{width:min(560px,100%);margin:0 12px 14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .bsh h3{margin:0 0 8px;font:400 22px/1.25 "Marcellus","Anuphan",serif;color:var(--brand)}
 .bsh p{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink)}
+.bsh .shy{font-family:"Marcellus",serif;color:var(--brand);font-size:17px}
 .bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.tick .trk,.btab,.btab svg{animation:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
 <div id="ld" class="ld"><div class="ldw"><span class="base">yourplate</span><span class="bkk"><span>.</span><span>b</span><span>k</span><span>k</span></span></div><div class="ldr"><i></i><b></b><i></i></div><div class="ldl" id="ldl"></div><div class="ldd"><s></s><s></s><s></s></div></div>
-<div class="tick" id="tick"><div class="trk" id="trk"></div></div>
 <button class="btab" id="btab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="btabt"></span></button>
 <div class="bsh" id="bsh"><div class="in" id="bshin"></div></div>
 <div class="wrap" id="app"></div>
@@ -242,23 +237,18 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 // Service copy (preview). Follows the menu's language: same choice as the app, then the <html lang> it sets.
 (function () {
   var C = {
-    en: { load: ['Come taste.', 'Every flavour is yours to try,<br>as many times as you like.', 'Ring the bell at the counter.<br>We will be right with you.'],
-          tick: ['Complimentary tasting across all flavours', 'Ring the bell, we will be right with you', 'More offers in store'],
+    en: { load: ['Come taste.', 'Every flavour is yours to try,<br>as many times as you like.', 'The bell is shy.<br>At the door, ring — and if it stays quiet, ring again.'],
           tab: 'Ring · Taste free',
-          sh: ['Our way of serving', 'Ring the bell at the counter and we will be right with you.', 'Every flavour is here to taste, free, as many times as you need.', 'More offers are waiting in store.', 'Tap to close'] },
-    th: { load: ['มาชิมกัน', 'ทุกรสลองชิมได้<br>ชิมซ้ำได้ตามใจ', 'กดกริ่งที่เคาน์เตอร์<br>แล้วเราจะมาทันที'],
-          tick: ['ชิมฟรีได้ทุกรส', 'กดกริ่งได้เลย เราจะมาทันที', 'โปรโมชันอื่นๆ ที่หน้าร้าน'],
+          sh: ['Our way of serving', '<span class="shy">The bell is shy.</span><br>At the door, ring — and if it stays quiet, ring again.', 'Every flavour is here to taste, free, as many times as you need.', 'More offers are waiting in store.', 'Tap to close'] },
+    th: { load: ['มาชิมกัน', 'ทุกรสลองชิมได้<br>ชิมซ้ำได้ตามใจ', 'The bell is shy.<br>ถึงหน้าบ้านแล้วกดกริ่งได้เลย — ถ้าเงียบ กดอีกครั้ง'],
           tab: 'กดกริ่ง · ชิมฟรี',
-          sh: ['วิธีบริการของเรา', 'กดกริ่งที่เคาน์เตอร์ แล้วเราจะมาทันที', 'ทุกรสชิมได้ฟรี ชิมซ้ำได้จนกว่าจะพอใจ', 'โปรโมชันอื่นๆ รออยู่ที่หน้าร้าน', 'แตะเพื่อปิด'] }
+          sh: ['วิธีบริการของเรา', '<span class="shy">The bell is shy.</span><br>ถึงหน้าบ้านแล้วกดกริ่งได้เลย — ถ้าเงียบ กดอีกครั้ง', 'ทุกรสชิมได้ฟรี ชิมซ้ำได้จนกว่าจะพอใจ', 'โปรโมชันอื่นๆ รออยู่ที่หน้าร้าน', 'แตะเพื่อปิด'] }
   };
   var L = 'th';
   try { L = localStorage.getItem('yp_menu_lang') || (/^th/i.test(navigator.language) ? 'th' : 'en'); } catch (e) {}
-  var D = '<em>◆</em>';
   function paint(l) {
     var c = C[l] || C.en, ld = document.getElementById('ldl');
     if (ld && !ld.firstChild) ld.innerHTML = c.load.map(function (x) { return '<p>' + x + '</p>'; }).join('');
-    var one = c.tick.map(function (x) { return '<span>' + x + '</span>' + D; }).join('');
-    var trk = document.getElementById('trk'); trk.setAttribute('lang', l); trk.innerHTML = one + one;
     document.getElementById('btabt').textContent = c.tab;
     document.getElementById('bshin').innerHTML = '<h3>' + c.sh[0] + '</h3><p>' + c.sh[1] + '</p><p>' + c.sh[2] + '</p><p>' + c.sh[3] + '</p><small>' + c.sh[4] + '</small>';
   }
