@@ -214,11 +214,10 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 @keyframes ypWave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}}
 @keyframes ypCycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes ypBlink{50%{opacity:.8}}
-.btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);animation:ypDrift 9s ease-in-out infinite;cursor:pointer}
+.btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);cursor:pointer}
 .btab #btabt span{display:inline-block;animation:ypTabWave 4.2s ease-in-out infinite}
-@keyframes ypTabWave{0%,40%,100%{transform:none}20%{transform:translateX(-4px)}}
+@keyframes ypTabWave{0%,40%,100%{transform:none}20%{transform:translateY(-5px)}}
 .btab svg{width:15px;height:15px;transform:rotate(270deg);animation:ypRing 6s ease-in-out infinite}
-@keyframes ypDrift{0%,100%{top:46%;right:0}50%{top:calc(46% - 18px);right:3px}}
 @keyframes ypRing{0%,88%,100%{transform:rotate(270deg)}90%{transform:rotate(285deg)}92%{transform:rotate(255deg)}94%{transform:rotate(280deg)}96%{transform:rotate(270deg)}}
 .bsh{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(45,43,43,.25)}
 .bsh.on{display:flex}
@@ -457,7 +456,7 @@ function render() {
   }
   document.documentElement.lang = lang;
   document.getElementById('app').innerHTML =
-        '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1><div class="sub"><span class="en">' + t.sub_en + '</span></div>' +
+        '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1>' +
     '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
     '<nav class="chips">' + chip('all', t.all) + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
     ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
