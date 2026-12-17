@@ -186,11 +186,85 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .ldn{font-family:Marcellus,serif;font-size:40px;color:var(--brand)}
 .ldt{font-size:14px;color:var(--muted)}
 .ldb{margin-top:8px;font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:2px}
+
+/* ---- Preview 2026-12-17: loading screen, service ticker, bell tab (draft layout, real-menu type) ---- */
+:root{--gold:#f9cf42}
+.ld{position:fixed;inset:0;z-index:60;min-height:0;background:var(--bg);gap:24px;transition:opacity .45s ease}
+.ld.out{opacity:0;pointer-events:none}
+.ldw{font:400 clamp(34px,8vw,52px)/1.05 "Marcellus","Anuphan",serif;letter-spacing:.02em;color:var(--brand);display:flex;align-items:flex-end}
+.ldw .base{opacity:0;animation:ypUp .7s ease forwards}
+.ldw .bkk{display:flex;margin-left:1px}
+.ldw .bkk span{display:inline-block;opacity:0;animation:ypPop .4s ease forwards,ypWave 1.8s ease-in-out infinite}
+.ldw .bkk span:nth-child(1){animation-delay:.7s,1.4s;color:var(--gold)}
+.ldw .bkk span:nth-child(2){animation-delay:.8s,1.55s}
+.ldw .bkk span:nth-child(3){animation-delay:.9s,1.7s}
+.ldw .bkk span:nth-child(4){animation-delay:1s,1.85s}
+.ldr{display:flex;align-items:center;gap:10px;opacity:0;animation:ypUp .6s ease 1.2s forwards}
+.ldr i{width:60px;height:1px;background:var(--line)}
+.ldr b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.ldl{position:relative;height:80px;width:min(300px,84vw);text-align:center}
+.ldl p{position:absolute;inset:0;margin:0;font-size:16px;font-weight:300;line-height:1.55;color:var(--muted);opacity:0;animation:ypCycle 7.5s ease infinite}
+.ldl p:nth-child(1){animation-delay:1.4s}.ldl p:nth-child(2){animation-delay:3.9s}.ldl p:nth-child(3){animation-delay:6.4s}
+.ldd{display:flex;gap:6px}
+.ldd s{width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.25;animation:ypBlink 1.2s infinite}
+.ldd s:nth-child(2){animation-delay:.2s}.ldd s:nth-child(3){animation-delay:.4s}
+@keyframes ypUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ypPop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+@keyframes ypWave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}}
+@keyframes ypCycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes ypBlink{50%{opacity:.8}}
+.btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);cursor:pointer}
+.btab #btabt span{display:inline-block;animation:ypTabWave 4.2s ease-in-out infinite}
+@keyframes ypTabWave{0%,40%,100%{transform:none}20%{transform:translateX(5px)}}
+.btab svg{width:15px;height:15px;transform:rotate(270deg);animation:ypRing 6s ease-in-out infinite}
+@keyframes ypRing{0%,88%,100%{transform:rotate(270deg)}90%{transform:rotate(285deg)}92%{transform:rotate(255deg)}94%{transform:rotate(280deg)}96%{transform:rotate(270deg)}}
+.bsh{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(45,43,43,.25)}
+.bsh.on{display:flex}
+.bsh .in{width:min(560px,100%);margin:0 12px 14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.bsh h3{margin:0 0 8px;font:400 22px/1.25 "Marcellus","Anuphan",serif;color:var(--brand)}
+.bsh p{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink)}
+.bsh .shy{font-family:"Marcellus",serif;color:var(--brand);font-size:17px}
+.bsh .in{position:relative}
+.bsh p b{font:400 17px/1.3 "Marcellus","Anuphan",serif;color:var(--brand)}
+.bsh .mo{display:block;margin-top:12px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.bsh .mo:lang(th){letter-spacing:.08em}
+.bsh .x{position:absolute;top:8px;right:14px;font-style:normal;font-size:22px;color:var(--muted)}
+.bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg,.btab #btabt span{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
+<div id="ld" class="ld"><div class="ldw"><span class="base">yourplate</span><span class="bkk"><span>.</span><span>b</span><span>k</span><span>k</span></span></div><div class="ldr"><i></i><b></b><i></i></div><div class="ldl" id="ldl"></div><div class="ldd"><s></s><s></s><s></s></div></div>
+<button class="btab" id="btab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="btabt"></span></button>
+<div class="bsh" id="bsh"><div class="in" id="bshin"></div></div>
 <div class="wrap" id="app"></div>
-<div id="ld" class="ld"><div class="ldn">YourPlate</div><div class="ldt">กำลังโหลดเมนู · Loading the menu</div></div>
+<script>
+// Service copy (preview). Follows the menu's language: same choice as the app, then the <html lang> it sets.
+(function () {
+  var C = {
+    en: { load: ['Come taste.', 'Every flavour is here to try,<br>as many times as you need.', 'The bell is shy.<br>At the door, ring — and if it stays quiet, ring again.'],
+          tab: 'Our way of serving',
+          sh: ['Our way of serving', '<span class="shy">The bell is shy.</span><br>At the door, ring — and if it stays quiet, ring again.', '<b>Complimentary tasting across all flavours</b><br>Every flavour is here to try, as many times as you need.', 'More offers in store', '×'] },
+    th: { load: ['มาชิมกัน', 'ทุกรสในร้านตั้งไว้ให้ลอง<br>ชิมซ้ำได้จนกว่าจะพอใจ', 'The bell is shy.<br>ถึงหน้าบ้านแล้วกดกริ่งได้เลย — ถ้าเงียบ กดอีกครั้ง'],
+          tab: 'Our way of serving',
+          sh: ['Our way of serving', '<span class="shy">The bell is shy.</span><br>ถึงหน้าบ้านแล้วกดกริ่งได้เลย — ถ้าเงียบ กดอีกครั้ง', '<b>ชิมฟรีได้ทุกรส</b><br>ทุกรสในร้านตั้งไว้ให้ลอง ชิมซ้ำได้จนกว่าจะพอใจ', 'โปรโมชันอื่นๆ ที่หน้าร้าน', '×'] }
+  };
+  var L = 'th';
+  try { L = localStorage.getItem('yp_menu_lang') || (/^th/i.test(navigator.language) ? 'th' : 'en'); } catch (e) {}
+  function paint(l) {
+    var c = C[l] || C.en, ld = document.getElementById('ldl');
+    if (ld && !ld.firstChild) ld.innerHTML = c.load.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    // Letters wave one after another, like .bkk on the loading screen, only slower.
+    document.getElementById('btabt').innerHTML = c.tab.split('').map(function (ch, i) { return ch === ' ' ? ' ' : '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + ch + '</span>'; }).join('');
+    document.getElementById('bshin').innerHTML = '<h3>' + c.sh[0] + '</h3><p>' + c.sh[1] + '</p><p>' + c.sh[2] + '</p><small class="mo">' + c.sh[3] + '</small><i class="x">' + c.sh[4] + '</i>';
+  }
+  paint(L);
+  new MutationObserver(function () { var l = document.documentElement.lang; if (l && l !== L) { L = l; paint(l); } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.getElementById('btab').addEventListener('click', function () { document.getElementById('bsh').classList.add('on'); });
+  document.getElementById('bsh').addEventListener('click', function () { this.classList.remove('on'); });
+})();
+</script>
 <script>var DATA = null, OPTS = null;</script>
 <script type="text/plain" id="appjs">
 (function () {
@@ -355,7 +429,7 @@ function render() {
   var avbar = '<div class="avbar"><button class="avbtn' + (avoid.length ? ' on' : '') + '" data-av-open>⚠ ' + t.av_btn + '</button>' +
     (avoid.length ? '<span class="avsum">' + t.av_now + ' <b>' + avoid.map(function (c) { return esc(alName(c)); }).join(', ') + '</b>' +
       '<button data-av-open>' + t.av_edit + '</button><button data-av-clear-now>' + t.av_clear + '</button></span>' : '') +
-    (DATA.review_url ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
+    (false ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
   var review = DATA.review_url ? '<section class="review"><p class="en">' + t.rv_h + '</p><p>' + t.rv_q + '</p><a href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_btn + '</a></section>' : '';
   // In stock first, sold out last (order inside each part = sheet sort order).
   var stockFirst = function (g) { return g.filter(function (p) { return !p.sold_out; }).concat(g.filter(function (p) { return p.sold_out; })); };
@@ -381,8 +455,7 @@ function render() {
   }
   document.documentElement.lang = lang;
   document.getElementById('app').innerHTML =
-    '<section class="comp" lang="' + lang + '"><h2>' + t.comp_h + '</h2><p>' + t.comp_s + '</p><small>' + t.comp_m + '</small></section>' +
-    '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1><div class="sub"><span class="en">' + t.sub_en + '</span>' + t.sub + '</div>' +
+        '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1>' +
     '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
     '<nav class="chips">' + chip('all', t.all) + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
     ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
@@ -437,13 +510,13 @@ try { if (window.google && google.script && google.script.run) google.script.run
   var ld = document.getElementById('ld');
   function start(j) {
     DATA = j.data; OPTS = { avoid: q.get('avoid') === '1', src: src, closed: j.closed || null };
-    ld.parentNode.removeChild(ld);
+    ld.classList.add('out'); setTimeout(function () { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 500);
     var s = document.createElement('script'); s.text = document.getElementById('appjs').textContent; document.body.appendChild(s);
     // Count the visit per source, after the menu is on screen; a failure is ignored.
     try { fetch(API + '?api=view&src=' + encodeURIComponent(src), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {}
   }
   function fail() {
-    ld.innerHTML = '<div class="ldn">YourPlate</div><div class="ldt">โหลดเมนูไม่สำเร็จ · Could not load the menu</div>' +
+    ld.innerHTML = '<div class="ldw"><span>yourplate.bkk</span></div><div class="ldt">โหลดเมนูไม่สำเร็จ · Could not load the menu</div>' +
       '<button class="ldb" onclick="location.reload()">ลองอีกครั้ง · Try again</button>';
   }
   function load(n) {
