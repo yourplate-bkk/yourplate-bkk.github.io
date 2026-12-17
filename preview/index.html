@@ -233,17 +233,17 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg,.btab #btabt span{animation:none!important;opacity:1}}
 /* Contact + links (2026-12-17) */
-.open{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;color:var(--muted)}
-.open i{width:7px;height:7px;border-radius:50%;background:#b9aea6}
-.open.on i{background:#4f7a4f}
-.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.go a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:8px 4px;border:1px solid var(--brand);border-radius:4px;background:var(--card);color:var(--brand);text-decoration:none;font:400 15px/1.2 "Marcellus","Anuphan",serif;text-align:center}
-.go a:first-child{background:var(--brand);color:var(--bg)}
-.go small{font:400 10px/1 "Anuphan",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.visit{margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
-.visit h2{margin:0 0 6px;font:400 26px/1.2 "Marcellus","Anuphan",serif;color:var(--brand)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--brand);background:var(--brand);color:var(--bg);font:400 15px/1 "Marcellus","Anuphan",serif;letter-spacing:.04em}
+.cta i,.open i{width:7px;height:7px;border-radius:50%;background:#b9aea6;flex:none}
+.cta.on i,.open.on i{background:#7fb07f}
+.open{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.csh{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(45,43,43,.25)}
+.csh.on{display:flex}
+.csh .visit{position:relative;width:min(560px,calc(100% - 24px));max-height:86vh;overflow:auto;margin:0 0 14px;padding:20px 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.csh .x{position:absolute;top:6px;right:10px;font-size:24px;color:var(--muted);padding:4px 8px}
+.visit h2{margin:0 0 4px;font:400 26px/1.2 "Marcellus","Anuphan",serif;color:var(--brand)}
 .visit .vt{margin:0 0 14px;font-size:15px;font-weight:300;color:var(--ink)}
-.visit ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:24px}
+.visit ul{list-style:none;margin:0;padding:0}
 .visit li a,.visit li button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;border-bottom:1px solid var(--line);color:var(--brand);text-decoration:none;font:400 16px/1.3 "Marcellus","Anuphan",serif;text-align:left;padding:0}
 .visit li span{font:400 13px/1.3 "Anuphan",sans-serif;color:var(--muted)}
 </style>
@@ -283,7 +283,10 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 <script>
 // Share this menu (2026-12-17): the phone's share sheet, or copy the link.
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-share]'); if (!b) return;
+  var t = e.target, sh = document.querySelector('[data-csh]');
+  if (t.closest && t.closest('[data-contact]')) { if (sh) sh.classList.add('on'); return; }
+  if (sh && (t === sh || (t.closest && t.closest('[data-cclose]')))) { sh.classList.remove('on'); return; }
+  var b = t.closest && t.closest('[data-share]'); if (!b) return;
   var url = 'https://yourplate-bkk.github.io/?src=share', th = document.documentElement.lang === 'th';
   if (navigator.share) { navigator.share({ title: 'YourPlate', url: url }).catch(function () {}); return; }
   var done = function () { var sp = b.querySelector('span'); if (sp) sp.textContent = th ? 'คัดลอกลิงก์แล้ว' : 'Link copied'; };
@@ -451,10 +454,34 @@ function render() {
     (lowN ? '<span class="lowsum">' + HOURGLASS + t.low_n + ' ' + lowN + '</span>' : '') +
     (items.length > avail.length ? '<button data-showall>' + (showAll ? t.show_today : t.show_all + ' (' + items.length + ')') + '</button>' : '') + '</div>';
   var chip = function (k, label) { return '<button class="chip' + (filter === k ? ' on' : '') + '" data-f="' + esc(k) + '">' + esc(label) + '</button>'; };
+  // Contact + links (2026-12-17): the menu doubles as the shop's link page (replaces linktr.ee).
+  var TH = lang === 'th', OA = '@ucu9786i', PID = 'ChIJmR0-VXSX4jARCGXDRL9USV4';
+  var LK = { grab: 'https://r.grab.com/o/ve63Unyi', map: 'https://www.google.com/maps/search/?api=1&query=YourPlate.bkk&query_place_id=' + PID,
+    line: 'https://line.me/R/ti/p/' + OA, pre: 'https://line.me/R/oaMessage/' + OA + '/?' + encodeURIComponent(TH ? 'ขอสั่งล่วงหน้า แล้วมารับที่ร้าน' : 'I would like to pre-order for pickup'),
+    ig: 'https://www.instagram.com/yourplate.bkk/', fb: 'https://www.facebook.com/yourplate.bkk', rv: 'https://search.google.com/local/writereview?placeid=' + PID };
+  var bk = new Date(Date.now() + 7 * 3600e3), hr = bk.getUTCHours() + bk.getUTCMinutes() / 60, isOpen = hr >= 7 && hr < 21 && !(OPTS && OPTS.closed);
+  var openTxt = isOpen ? (TH ? 'เปิดอยู่ · ถึง 21:00' : 'Open now · until 21:00') : (TH ? 'ปิดอยู่ · เปิด 07:00' : 'Closed now · opens 7:00');
+  var ext = ' target="_blank" rel="noopener"';
+  var go = '<button type="button" class="cta' + (isOpen ? ' on' : '') + '" data-contact><i></i>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</button>';
+  var visit = '<div class="csh" data-csh><div class="visit"><button type="button" class="x" data-cclose aria-label="close">×</button><h2>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</h2>' +
+    '<div class="open' + (isOpen ? ' on' : '') + '"><i></i>' + openTxt + '</div>' +
+    '<p class="vt">' + (TH ? 'ซอยบางแวก 128 · บางแค · กรุงเทพฯ<br>เปิดทุกวัน 07:00–21:00' : 'Soi Bang Waek 128 · Bang Khae · Bangkok<br>Open daily 7:00–21:00') + '</p>' +
+    '<ul>' +
+    '<li><a href="' + LK.map + '"' + ext + '>' + (TH ? 'เส้นทางไปร้าน' : 'Directions') + '<span>Google Maps</span></a></li>' +
+    '<li><a href="' + LK.pre + '"' + ext + '>' + (TH ? 'สั่งล่วงหน้า แล้วมารับที่ร้าน' : 'Pre-order for pickup') + '<span>LINE</span></a></li>' +
+    '<li><a href="' + LK.grab + '"' + ext + '>' + (TH ? 'สั่งเดลิเวอรี' : 'Delivery') + '<span>GrabFood</span></a></li>' +
+    '<li><a href="tel:+66945384158">' + (TH ? 'โทร' : 'Call') + '<span>094 538 4158</span></a></li>' +
+    '<li><a href="tel:+66863088229">' + (TH ? 'โทร' : 'Call') + '<span>086 308 8229</span></a></li>' +
+    '<li><a href="' + LK.line + '"' + ext + '>LINE<span>' + OA + '</span></a></li>' +
+    '<li><a href="' + LK.ig + '"' + ext + '>Instagram<span>@yourplate.bkk</span></a></li>' +
+    '<li><a href="' + LK.fb + '"' + ext + '>Facebook<span>yourplate.bkk</span></a></li>' +
+    '<li><a href="' + LK.rv + '"' + ext + '>' + (TH ? 'รีวิวบน Google' : 'Review on Google') + '<span>Google Maps</span></a></li>' +
+    '<li><button type="button" data-share>' + (TH ? 'ส่งเมนูให้เพื่อน' : 'Share this menu') + '<span>' + (TH ? 'แชร์ลิงก์' : 'Send the link') + '</span></button></li>' +
+    '</ul></div></div>';
   var avbar = '<div class="avbar"><button class="avbtn' + (avoid.length ? ' on' : '') + '" data-av-open>⚠ ' + t.av_btn + '</button>' +
     (avoid.length ? '<span class="avsum">' + t.av_now + ' <b>' + avoid.map(function (c) { return esc(alName(c)); }).join(', ') + '</b>' +
       '<button data-av-open>' + t.av_edit + '</button><button data-av-clear-now>' + t.av_clear + '</button></span>' : '') +
-    (false ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
+    go + (false ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
   var review = DATA.review_url ? '<section class="review"><p class="en">' + t.rv_h + '</p><p>' + t.rv_q + '</p><a href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_btn + '</a></section>' : '';
   // In stock first, sold out last (order inside each part = sheet sort order).
   var stockFirst = function (g) { return g.filter(function (p) { return !p.sold_out; }).concat(g.filter(function (p) { return p.sold_out; })); };
@@ -478,39 +505,13 @@ function render() {
       (ok.length ? blocks(ok, 'main') : '<p class="empty">' + t.none + '</p>') +
       (bad.length ? '<div class="sec bad">⚠ ' + t.bad_sec + ' (' + bad.length + ')</div>' + blocks(bad, 'div') : '');
   }
-  // Contact + links (2026-12-17): the menu doubles as the shop's link page (replaces linktr.ee).
-  var TH = lang === 'th', OA = '@ucu9786i', PID = 'ChIJmR0-VXSX4jARCGXDRL9USV4';
-  var LK = { grab: 'https://r.grab.com/o/ve63Unyi', map: 'https://www.google.com/maps/search/?api=1&query=YourPlate.bkk&query_place_id=' + PID,
-    line: 'https://line.me/R/ti/p/' + OA, pre: 'https://line.me/R/oaMessage/' + OA + '/?' + encodeURIComponent(TH ? 'ขอสั่งล่วงหน้า แล้วมารับที่ร้าน' : 'I would like to pre-order for pickup'),
-    ig: 'https://www.instagram.com/yourplate.bkk/', fb: 'https://www.facebook.com/yourplate.bkk', rv: 'https://search.google.com/local/writereview?placeid=' + PID };
-  var bk = new Date(Date.now() + 7 * 3600e3), hr = bk.getUTCHours() + bk.getUTCMinutes() / 60, isOpen = hr >= 7 && hr < 21 && !(OPTS && OPTS.closed);
-  var openTxt = isOpen ? (TH ? 'เปิดอยู่ · ถึง 21:00' : 'Open now · until 21:00') : (TH ? 'ปิดอยู่ · เปิด 07:00' : 'Closed now · opens 7:00');
-  var ext = ' target="_blank" rel="noopener"';
-  var go = '<div class="open' + (isOpen ? ' on' : '') + '"><i></i>' + openTxt + '</div><nav class="go">' +
-    '<a href="' + LK.grab + '"' + ext + '>' + (TH ? 'สั่งผ่าน Grab' : 'Delivery') + '<small>GrabFood</small></a>' +
-    '<a href="' + LK.map + '"' + ext + '>' + (TH ? 'แผนที่ร้าน' : 'Find the Door') + '<small>Google Maps</small></a>' +
-    '<a href="' + LK.line + '"' + ext + '>' + (TH ? 'เพิ่มเพื่อน' : 'Add LINE') + '<small>LINE OA</small></a></nav>';
-  var visit = '<section class="visit"><h2>' + (TH ? 'ติดต่อร้าน' : 'Visit & contact') + '</h2>' +
-    '<p class="vt">' + (TH ? 'ซอยบางแวก 128 · บางแค · กรุงเทพฯ<br>เปิดทุกวัน 07:00–21:00' : 'Soi Bang Waek 128 · Bang Khae · Bangkok<br>Open daily 7:00–21:00') + '</p>' +
-    '<ul>' +
-    '<li><a href="' + LK.map + '"' + ext + '>' + (TH ? 'เส้นทางไปร้าน' : 'Directions') + '<span>Google Maps</span></a></li>' +
-    '<li><a href="' + LK.pre + '"' + ext + '>' + (TH ? 'สั่งล่วงหน้า แล้วมารับที่ร้าน' : 'Pre-order for pickup') + '<span>LINE</span></a></li>' +
-    '<li><a href="' + LK.grab + '"' + ext + '>' + (TH ? 'สั่งเดลิเวอรี' : 'Delivery') + '<span>GrabFood</span></a></li>' +
-    '<li><a href="tel:+66945384158">' + (TH ? 'โทร' : 'Call') + '<span>094 538 4158</span></a></li>' +
-    '<li><a href="tel:+66863088229">' + (TH ? 'โทร' : 'Call') + '<span>086 308 8229</span></a></li>' +
-    '<li><a href="' + LK.line + '"' + ext + '>LINE<span>' + OA + '</span></a></li>' +
-    '<li><a href="' + LK.ig + '"' + ext + '>Instagram<span>@yourplate.bkk</span></a></li>' +
-    '<li><a href="' + LK.fb + '"' + ext + '>Facebook<span>yourplate.bkk</span></a></li>' +
-    '<li><a href="' + LK.rv + '"' + ext + '>' + (TH ? 'รีวิวบน Google' : 'Review on Google') + '<span>Google Maps</span></a></li>' +
-    '<li><button type="button" data-share>' + (TH ? 'ส่งเมนูให้เพื่อน' : 'Share this menu') + '<span>' + (TH ? 'แชร์ลิงก์' : 'Send the link') + '</span></button></li>' +
-    '</ul></section>';
   document.documentElement.lang = lang;
   document.getElementById('app').innerHTML =
         '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1>' +
-    '<button class="lang" data-lang>' + t.other + '</button>' + avbar + go + '</header>' +
+    '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
     '<nav class="chips">' + chip('all', t.all) + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
     ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
-    today + body + visit + review + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
+    today + body + review + visit + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
   var sel = items.filter(function (p) { return p.sku === open; })[0];
   if (sel) document.getElementById('app').insertAdjacentHTML('beforeend', detail(sel));
   if (picking) document.getElementById('app').insertAdjacentHTML('beforeend', picker());
