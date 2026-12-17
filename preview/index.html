@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YourPlate · Menu (preview)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Gelato and sorbet in Bangkok. Today's flavours, live.">
+<meta property="og:title" content="YourPlate · Menu">
+<meta property="og:description" content="รสที่มีวันนี้ · Today's flavours">
+<meta name="theme-color" content="#F8F1E8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F1E8;--card:#FFFFFF;--brand:#4F2632;--ink:#2D2B2B;--muted:#6D6D6D;--line:#E7DCCD;--soft:#F1E6D8;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Anuphan","Leelawadee UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px;position:relative}
+/* Complimentary tasting line (2026-12-17): fine-dining, thin rules, no box. */
+.comp{margin:22px 0 0;padding:16px 4px 14px;border-top:1px solid rgba(79,38,50,.28);border-bottom:1px solid rgba(79,38,50,.28);text-align:center}
+.comp h2{margin:0;font-family:"Marcellus","Anuphan",serif;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:1.3;letter-spacing:.01em;color:#4f2632;text-wrap:balance}
+.comp p{margin:6px 0 0;font-size:14px;font-weight:300;line-height:1.5;color:var(--muted);text-wrap:balance}
+.comp small{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.comp small:lang(th){letter-spacing:.08em}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);opacity:.8}
+h1{margin:6px 0 2px;font-weight:600;letter-spacing:.16em;color:var(--brand);font-size:clamp(28px,7vw,44px);line-height:1.05}
+.sub{color:var(--muted);font-size:15px}
+.lang{position:absolute;top:24px;right:0;border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;min-height:36px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chip{white-space:nowrap;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.chip.on{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:12px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--brand);opacity:.35;font-size:34px}
+.so{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.card.out .ph img{filter:grayscale(.7);opacity:.7}
+.lo{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:5px;background:var(--brand);color:var(--bg);font-size:12px;padding:4px 10px;border-radius:3px;letter-spacing:.04em}
+.lo svg{width:13px;height:13px}
+.lo.fresh{background:var(--ink)}
+.lo.back{background:var(--card);color:var(--brand);border:1px solid var(--brand)}
+.take{position:absolute;bottom:10px;left:12px;background:var(--bg);color:var(--brand);font-size:12px;padding:3px 9px;border-radius:3px}
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:18px 0 4px;font-size:15px;color:var(--ink)}
+.today b{font:400 22px/1 "Marcellus","Anuphan",serif;color:var(--brand)}
+.today .lowsum{display:inline-flex;align-items:center;gap:5px;color:var(--brand)}
+.today .lowsum svg{width:14px;height:14px}
+.today button{margin-left:auto;min-height:40px;padding:0 2px;color:var(--brand);border-bottom:1px solid var(--brand);font-size:14px;font-weight:600}
+@media (max-width:560px){.today button{margin-left:0}}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.nm{font-weight:600;font-size:18px;line-height:1.25;color:var(--brand)}
+.nm2{font-size:13px;color:var(--muted);font-weight:400}
+.pr{font-weight:600;font-size:18px;white-space:nowrap}
+.ing{font-size:14px;color:var(--ink)}
+.tp{font-size:13px;color:var(--muted)}
+.icons{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:auto;padding-top:4px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:2px;width:44px}
+.ic span.svg{width:30px;height:30px;display:block}
+.ic small{font-size:10px;color:var(--muted);text-align:center;line-height:1.1}
+/* the allergen this guest avoids: icon + label turn warning red */
+.ic.hit svg [stroke="#4F2632"]{stroke:var(--warn)}
+.ic.hit svg [fill="#4F2632"]{fill:var(--warn)}
+.ic.hit small{color:var(--warn);font-weight:700}
+.taste{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-items:center}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--brand)}
+.dots i.h{background:linear-gradient(90deg,var(--brand) 50%,var(--line) 50%)}
+footer{border-top:1px solid var(--line);padding:18px 0 36px;font-size:13px;color:var(--muted)}
+.review{margin:28px 0 20px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:center}
+.review p{margin:0 0 12px;color:var(--ink);font-size:15px}
+.review a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--brand);color:var(--bg);font-weight:600;text-decoration:none}
+.revpill{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--brand);color:var(--brand);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+.card{cursor:pointer;text-align:left;transition:transform .15s}
+.card:active{transform:scale(.99)}
+.pr{font-weight:700;font-size:24px;color:var(--brand);white-space:nowrap;text-align:right;line-height:1.1}
+.pr small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.04em}
+.more{font-size:13px;font-weight:600;color:var(--brand);margin-top:2px}
+.deals{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 2px;font-size:14px}
+.deals b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+.deal{background:var(--brand);color:var(--bg);border-radius:999px;padding:6px 14px;font-weight:600}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(45,43,43,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:var(--bg);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.dlg .ph{aspect-ratio:4/3}
+.dlg .body{padding:18px 20px 22px;gap:12px}
+.dlg .nm{font-size:24px}
+.dlg .pr{font-size:30px}
+.story{font-size:16px;line-height:1.7}
+.story p{margin:0 0 12px}
+.story .sh{color:var(--brand);font-weight:600}
+.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin-bottom:2px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(248,241,232,.92);font-size:22px;line-height:40px;text-align:center;color:var(--ink)}
+@media (max-width:600px){.ov{padding:0;align-items:flex-end}.dlg{border-radius:20px 20px 0 0;max-height:94vh}}
+
+/* allergy / vegan filter */
+:root{--warn:#B42318;--warn-bg:#FDECEA}
+.avbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.avbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--brand);color:var(--brand);background:var(--card);font-weight:600;font-size:15px}
+.avbtn.on{background:var(--brand);color:var(--bg)}
+.avsum{font-size:14px;color:var(--ink)}
+.avsum button{color:var(--brand);text-decoration:underline;font-size:14px;margin-left:6px}
+.sec{margin:18px 0 4px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.sec.ok{color:var(--brand)}
+.sec.bad{color:var(--warn)}
+.card.warn{border:2px solid var(--warn);background:var(--warn-bg)}
+.card.warn .ph img{opacity:.55;filter:grayscale(.5)}
+.wtag{position:absolute;left:0;right:0;bottom:0;background:var(--warn);color:#fff;font-size:13px;font-weight:600;padding:6px 12px}
+.wbox{background:var(--warn-bg);border:1.5px solid var(--warn);color:var(--warn);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.avlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.avopt{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.avopt .svg{width:30px;height:30px;display:block}
+.avopt.on{border:2px solid var(--brand);background:#fff;font-weight:600}
+.avopt.on::after{content:'✓';color:var(--brand);font-weight:700}
+.avnote{font-size:13px;color:var(--muted);margin:6px 0 0}
+.dlg .acts{display:flex;gap:8px;margin-top:14px}
+.dlg .acts button{flex:1;min-height:48px;border-radius:12px;font-weight:600}
+.dlg .acts .pri{background:var(--brand);color:var(--bg)}
+.dlg .acts .sec2{border:1px solid var(--line);background:var(--card)}
+
+/* Voice "The bell is shy." v1 (2026-12-09): Marcellus for names/labels (Thai falls back to Anuphan), quiet square shapes,
+   burgundy as ink, no emoji. Thai text is never letterspaced (html[lang=th] rules below). */
+.serif,h1,.nm,.pr,.cap,.lbl,.deals b,.revpill,.review a,.lang{font-family:"Marcellus","Anuphan",serif}
+h1{font-weight:400;letter-spacing:.02em;font-size:clamp(34px,8vw,52px)}
+.cap{letter-spacing:.26em;color:var(--muted);opacity:1}
+.sub{font-weight:300;font-size:16px}
+.sub .en{font-family:"Marcellus",serif;color:var(--brand);font-size:18px;display:block;margin-bottom:2px}
+.nm{font-weight:400;font-size:20px;letter-spacing:.01em}
+.dlg .nm{font-size:28px}
+.pr{font-weight:400}
+.ing{font-weight:300}
+.more{font-weight:400;font-family:"Marcellus","Anuphan",serif;letter-spacing:.04em}
+.card,.review{border-radius:6px}
+.dlg{border-radius:8px}
+@media (max-width:600px){.dlg{border-radius:8px 8px 0 0}}
+.chip,.lang,.revpill,.review a,.deal,.avopt{border-radius:3px}
+.avbtn,.dlg .acts button,.wbox{border-radius:4px}
+.chip{font-weight:400}
+.lang,.revpill,.review a{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.review{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 16px}
+.review .en{font-family:"Marcellus",serif;font-size:26px;color:var(--brand);margin:0 0 6px}
+.review p{font-weight:300}
+.so{background:var(--card);color:var(--brand);border:1px solid var(--brand);border-radius:3px;font-weight:400;font-family:"Marcellus","Anuphan",serif;letter-spacing:.08em}
+.ph .none{font-family:"Marcellus",serif;font-size:20px;letter-spacing:.2em;opacity:.3}
+.story .sh{font-weight:500}
+.sign{font-family:"Marcellus",serif;color:var(--brand);font-size:18px;margin-bottom:6px}
+html[lang=th] .lbl,html[lang=th] .deals b,html[lang=th] .taste,html[lang=th] .so{letter-spacing:0;text-transform:none;font-family:"Anuphan",sans-serif}
+html[lang=th] .lbl{font-size:12.5px;font-weight:500}
+
+/* Category groups (2026-12-17): "All" shows one block per category, in-stock first, sold-out last in each block. */
+.cathead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:38px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cathead h2{margin:0;font:400 30px/1.1 "Marcellus","Anuphan",serif;color:var(--brand)}
+.cathead small{font-size:13px;color:var(--muted)}
+.cathead + .grid{padding-top:24px}
+.sec + .cathead{margin-top:14px}
+@media (max-width:600px){.cathead h2{font-size:26px}.cathead{margin-top:30px}}
+/* Card teaser: same height on every card (3 lines). */
+.card .tz{font-size:14px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.5em}
+@media (max-width:600px){.card .tz{font-size:12.5px;line-height:1.45;min-height:4.35em}}
+/* Phone: two flavours per row (2026-12-17). Cards show photo, name, price, ingredients, icons; taste dots stay in the detail view. */
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .card .ph,.card:nth-child(3n+2) .ph{aspect-ratio:1/1}
+  .card .body{padding:10px 10px 12px;gap:5px}
+  .card .top{flex-direction:column;align-items:flex-start;gap:3px}
+  .card .nm{font-size:16px;line-height:1.25}
+  .card .nm2{font-size:11.5px}
+  .card .pr{font-size:16px;text-align:left;padding-top:0}
+  .card .pr small{display:inline;margin-left:4px;font-size:10.5px}
+  .card .ing{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .tp{font-size:11.5px}
+  .card .taste{display:none}
+  .card .icons{gap:4px 6px;padding-top:6px}
+  .card .ic{width:36px}
+  .card .ic .svg{width:26px;height:26px}
+  .card .ic small{font-size:9px}
+  .card .more{font-size:12px}
+  .card .more::after{display:none}
+  .so,.lo{top:8px;left:8px;font-size:10.5px;padding:3px 7px}
+  .wtag{font-size:10.5px}
+}
+.ld{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.ldn{font-family:Marcellus,serif;font-size:40px;color:var(--brand)}
+.ldt{font-size:14px;color:var(--muted)}
+.ldb{margin-top:8px;font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:2px}
+
+/* ---- Preview 2026-12-17: loading screen, service ticker, bell tab (draft layout, real-menu type) ---- */
+:root{--gold:#f9cf42}
+.ld{position:fixed;inset:0;z-index:60;min-height:0;background:var(--bg);gap:24px;transition:opacity .45s ease}
+.ld.out{opacity:0;pointer-events:none}
+.ldw{font:400 clamp(34px,8vw,52px)/1.05 "Marcellus","Anuphan",serif;letter-spacing:.02em;color:var(--brand);display:flex;align-items:flex-end}
+.ldw .base{opacity:0;animation:ypUp .7s ease forwards}
+.ldw .bkk{display:flex;margin-left:1px}
+.ldw .bkk span{display:inline-block;opacity:0;animation:ypPop .4s ease forwards,ypWave 1.8s ease-in-out infinite}
+.ldw .bkk span:nth-child(1){animation-delay:.7s,1.4s;color:var(--gold)}
+.ldw .bkk span:nth-child(2){animation-delay:.8s,1.55s}
+.ldw .bkk span:nth-child(3){animation-delay:.9s,1.7s}
+.ldw .bkk span:nth-child(4){animation-delay:1s,1.85s}
+.ldr{display:flex;align-items:center;gap:10px;opacity:0;animation:ypUp .6s ease 1.2s forwards}
+.ldr i{width:60px;height:1px;background:var(--line)}
+.ldr b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.ldl{position:relative;height:52px;width:min(300px,84vw);text-align:center}
+.ldl p{position:absolute;inset:0;margin:0;font-size:16px;font-weight:300;line-height:1.55;color:var(--muted);opacity:0;animation:ypCycle 7.5s ease infinite}
+.ldl p:nth-child(1){animation-delay:1.4s}.ldl p:nth-child(2){animation-delay:3.9s}.ldl p:nth-child(3){animation-delay:6.4s}
+.ldd{display:flex;gap:6px}
+.ldd s{width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.25;animation:ypBlink 1.2s infinite}
+.ldd s:nth-child(2){animation-delay:.2s}.ldd s:nth-child(3){animation-delay:.4s}
+@keyframes ypUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ypPop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+@keyframes ypWave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}}
+@keyframes ypCycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes ypBlink{50%{opacity:.8}}
+.tick{height:30px;border-bottom:1px solid var(--line);display:flex;align-items:center;overflow:hidden;white-space:nowrap;background:var(--bg)}
+.tick .trk{display:inline-flex;gap:30px;padding-left:100%;animation:ypRun 26s linear infinite;font:400 11px/1 "Marcellus","Anuphan",serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brand)}
+.tick .trk:lang(th){letter-spacing:.06em;font-size:12px}
+.tick em{font-style:normal;color:var(--gold);letter-spacing:0}
+@keyframes ypRun{to{transform:translateX(-100%)}}
+.btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);animation:ypNudge 6s ease-in-out infinite;cursor:pointer}
+.btab svg{width:15px;height:15px;transform:rotate(270deg);animation:ypRing 6s ease-in-out infinite}
+@keyframes ypNudge{0%,88%,100%{right:0}92%{right:4px}96%{right:0}}
+@keyframes ypRing{0%,88%,100%{transform:rotate(270deg)}90%{transform:rotate(285deg)}92%{transform:rotate(255deg)}94%{transform:rotate(280deg)}96%{transform:rotate(270deg)}}
+.bsh{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(45,43,43,.25)}
+.bsh.on{display:flex}
+.bsh .in{width:min(560px,100%);margin:0 12px 14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.bsh h3{margin:0 0 8px;font:400 22px/1.25 "Marcellus","Anuphan",serif;color:var(--brand)}
+.bsh p{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink)}
+.bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.tick .trk,.btab,.btab svg{animation:none!important;opacity:1}}
+</style>
+</head>
+<body>
+<div id="ld" class="ld"><div class="ldw"><span class="base">yourplate</span><span class="bkk"><span>.</span><span>b</span><span>k</span><span>k</span></span></div><div class="ldr"><i></i><b></b><i></i></div><div class="ldl" id="ldl"></div><div class="ldd"><s></s><s></s><s></s></div></div>
+<div class="tick" id="tick"><div class="trk" id="trk"></div></div>
+<button class="btab" id="btab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="btabt"></span></button>
+<div class="bsh" id="bsh"><div class="in" id="bshin"></div></div>
+<div class="wrap" id="app"></div>
+<script>
+// Service copy (preview). Follows the menu's language: same choice as the app, then the <html lang> it sets.
+(function () {
+  var C = {
+    en: { load: ['Come taste.', 'Every flavour is yours to try,<br>as many times as you like.', 'Ring the bell at the counter.<br>We will be right with you.'],
+          tick: ['Complimentary tasting across all flavours', 'Ring the bell, we will be right with you', 'More offers in store'],
+          tab: 'Ring · Taste free',
+          sh: ['Our way of serving', 'Ring the bell at the counter and we will be right with you.', 'Every flavour is here to taste, free, as many times as you need.', 'More offers are waiting in store.', 'Tap to close'] },
+    th: { load: ['มาชิมกัน', 'ทุกรสลองชิมได้<br>ชิมซ้ำได้ตามใจ', 'กดกริ่งที่เคาน์เตอร์<br>แล้วเราจะมาทันที'],
+          tick: ['ชิมฟรีได้ทุกรส', 'กดกริ่งได้เลย เราจะมาทันที', 'โปรโมชันอื่นๆ ที่หน้าร้าน'],
+          tab: 'กดกริ่ง · ชิมฟรี',
+          sh: ['วิธีบริการของเรา', 'กดกริ่งที่เคาน์เตอร์ แล้วเราจะมาทันที', 'ทุกรสชิมได้ฟรี ชิมซ้ำได้จนกว่าจะพอใจ', 'โปรโมชันอื่นๆ รออยู่ที่หน้าร้าน', 'แตะเพื่อปิด'] }
+  };
+  var L = 'th';
+  try { L = localStorage.getItem('yp_menu_lang') || (/^th/i.test(navigator.language) ? 'th' : 'en'); } catch (e) {}
+  var D = '<em>◆</em>';
+  function paint(l) {
+    var c = C[l] || C.en, ld = document.getElementById('ldl');
+    if (ld && !ld.firstChild) ld.innerHTML = c.load.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    var one = c.tick.map(function (x) { return '<span>' + x + '</span>' + D; }).join('');
+    var trk = document.getElementById('trk'); trk.setAttribute('lang', l); trk.innerHTML = one + one;
+    document.getElementById('btabt').textContent = c.tab;
+    document.getElementById('bshin').innerHTML = '<h3>' + c.sh[0] + '</h3><p>' + c.sh[1] + '</p><p>' + c.sh[2] + '</p><p>' + c.sh[3] + '</p><small>' + c.sh[4] + '</small>';
+  }
+  paint(L);
+  new MutationObserver(function () { var l = document.documentElement.lang; if (l && l !== L) { L = l; paint(l); } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.getElementById('btab').addEventListener('click', function () { document.getElementById('bsh').classList.add('on'); });
+  document.getElementById('bsh').addEventListener('click', function () { this.classList.remove('on'); });
+})();
+</script>
+<script>var DATA = null, OPTS = null;</script>
+<script type="text/plain" id="appjs">
+(function () {
+'use strict';
+var ICONS = {"vegan": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"none\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 17.5C6.5 11 10.5 7 17.5 6.5 17.5 13 13.5 17.5 6.5 17.5Z\"/><path d=\"M6.5 17.5 13 11\"/></g></g></svg>", "soy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(7.9 8.2) rotate(22)\"><rect x=\"-3.9\" y=\"-3.05\" width=\"7.8\" height=\"6.1\" rx=\"2.8\"/><path d=\"M-1.9-1.05H1.9\"/></g><g transform=\"translate(16.3 9.1) rotate(-34)\"><rect x=\"-3.9\" y=\"-3.05\" width=\"7.8\" height=\"6.1\" rx=\"2.8\"/><path d=\"M-1.9-1.05H1.9\"/></g><g transform=\"translate(11.9 16.7) rotate(6)\"><rect x=\"-3.9\" y=\"-3.05\" width=\"7.8\" height=\"6.1\" rx=\"2.8\"/><path d=\"M-1.9-1.05H1.9\"/></g></g></g></svg>", "lactose": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4h4v2.6l1.8 2.7V19a1 1 0 0 1-1 1H9.2a1 1 0 0 1-1-1V9.3L10 6.6Z\"/><path d=\"M8.2 13h7.6\"/></g></g></svg>", "fish": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12C6.8 8.4 12.4 7.6 16 12 12.4 16.4 6.8 15.6 4 12Z\"/><path d=\"M16 12 20.2 8.8V15.2Z\"/><circle cx=\"7.6\" cy=\"11.4\" r=\".55\" fill=\"#4F2632\" stroke=\"none\"/></g></g></svg>", "egg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4.2C15 4.2 17.6 9.4 17.6 13.4A5.6 5.6 0 0 1 6.4 13.4C6.4 9.4 9 4.2 12 4.2Z\"/></g></g></svg>", "gluten": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20.5V7\"/><path d=\"M12 4C10.7 5.2 10.7 6.8 12 8 13.3 6.8 13.3 5.2 12 4Z\"/><path d=\"M12 11C10 11 8.6 9.8 8.4 8 10.4 8 11.8 9.2 12 11ZM12 11C14 11 15.4 9.8 15.6 8 13.6 8 12.2 9.2 12 11Z\"/><path d=\"M12 14.6C10 14.6 8.6 13.4 8.4 11.6 10.4 11.6 11.8 12.8 12 14.6ZM12 14.6C14 14.6 15.4 13.4 15.6 11.6 13.6 11.6 12.2 12.8 12 14.6Z\"/><path d=\"M12 18.2C10 18.2 8.6 17 8.4 15.2 10.4 15.2 11.8 16.4 12 18.2ZM12 18.2C14 18.2 15.4 17 15.6 15.2 13.6 15.2 12.2 16.4 12 18.2Z\"/></g></g></svg>", "nuts": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4.6V3.2\"/><path d=\"M6.4 10.2C6.4 7.1 9 5 12 5S17.6 7.1 17.6 10.2Z\"/><path d=\"M9 7.4 8.6 10.2M12 6.8V10.2M15 7.4l.4 2.8\"/><path d=\"M7.3 10.2C7.3 15.4 9.5 19.6 12 19.6S16.7 15.4 16.7 10.2\"/></g></g></svg>", "pork": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.6 8.6 6.6 5 10 6.6M16.4 8.6 17.4 5 14 6.6\"/><circle cx=\"12\" cy=\"13\" r=\"6.2\"/><ellipse cx=\"12\" cy=\"14.6\" rx=\"2.6\" ry=\"1.8\"/><circle cx=\"11.1\" cy=\"14.6\" r=\".45\" fill=\"#4F2632\" stroke=\"none\"/><circle cx=\"12.9\" cy=\"14.6\" r=\".45\" fill=\"#4F2632\" stroke=\"none\"/><circle cx=\"9.6\" cy=\"11.2\" r=\".5\" fill=\"#4F2632\" stroke=\"none\"/><circle cx=\"14.4\" cy=\"11.2\" r=\".5\" fill=\"#4F2632\" stroke=\"none\"/></g></g></svg>", "alcohol": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8C16 9.2 14.6 12 12 12S8 9.2 8 4Z\"/><path d=\"M8.4 7h7.2M12 12v7M9 19.6h6\"/></g></g></svg>", "sesame": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(8 8.2) rotate(-35)\"><path d=\"M0-3.7C1.45-2.35 2.25-.2 2.15 1.45 2 3.25-2 3.25-2.15 1.45-2.25-.2-1.45-2.35 0-3.7Z\"/></g><g transform=\"translate(16.1 7.8) rotate(60)\"><path d=\"M0-3.7C1.45-2.35 2.25-.2 2.15 1.45 2 3.25-2 3.25-2.15 1.45-2.25-.2-1.45-2.35 0-3.7Z\"/></g><g transform=\"translate(8.6 16) rotate(-120)\"><path d=\"M0-3.7C1.45-2.35 2.25-.2 2.15 1.45 2 3.25-2 3.25-2.15 1.45-2.25-.2-1.45-2.35 0-3.7Z\"/></g><g transform=\"translate(16.1 15.8) rotate(25)\"><path d=\"M0-3.7C1.45-2.35 2.25-.2 2.15 1.45 2 3.25-2 3.25-2.15 1.45-2.25-.2-1.45-2.35 0-3.7Z\"/></g></g></g></svg>", "shellfish": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"100%\" height=\"100%\"><circle cx=\"12\" cy=\"12\" r=\"11.45\" fill=\"#FFFFFF\" stroke=\"#4F2632\" stroke-width=\".9\"/><g transform=\"translate(2.4 2.4) scale(.8)\"><g fill=\"none\" stroke=\"#4F2632\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.39 7.19 13.80 6.83 13.18 6.52 12.53 6.29 11.86 6.12 11.18 6.03 10.48 6.00 9.80 6.05 9.12 6.17 8.45 6.36 7.81 6.62 7.20 6.94 6.63 7.33 6.10 7.77 5.62 8.27 5.19 8.81 4.83 9.40 4.52 10.02 4.29 10.67 4.12 11.34 4.03 12.02 4.00 12.72 4.05 13.40 4.17 14.08 4.36 14.75 4.62 15.39 4.94 16.00 5.33 16.57 5.77 17.10 6.27 17.58 6.81 18.01 7.40 18.37 8.02 18.68 8.67 18.91 9.34 19.08 10.02 19.17 10.72 19.20 11.40 19.15 12.08 19.03 12.75 18.84 13.39 18.58 13.70 18.43 L13.09 17.28 12.82 17.37 12.29 17.51 11.75 17.59 11.22 17.61 10.69 17.58 10.17 17.49 9.68 17.35 9.21 17.15 8.77 16.92 8.36 16.64 7.99 16.33 7.66 15.98 7.38 15.60 7.14 15.21 6.95 14.79 6.80 14.37 6.71 13.94 6.66 13.51 6.65 13.08 6.70 12.67 6.78 12.27 6.91 11.88 7.07 11.52 7.27 11.19 7.50 10.88 7.75 10.61 8.03 10.37 8.33 10.16 8.64 10.00 8.96 9.87 9.28 9.78 9.61 9.72 9.93 9.70 10.25 9.72 10.55 9.77 10.84 9.85 11.11 9.96 11.36 10.10 11.59 10.26 11.80 10.44 11.98 10.63Z\"/><path d=\"M10.35 9.73 10.02 6.03M7.98 10.41 5.54 8.36M6.66 12.94 4.03 13.18M7.71 16.04 6.36 17.66\"/><path d=\"M13.39 17.85Q14.92 18.95 16.37 18.22Q15.14 17.16 13.39 17.85ZM13.39 17.85Q13.48 19.93 14.99 20.86Q15.07 19.08 13.39 17.85ZM13.39 17.85Q11.84 18.92 12.03 20.53Q13.45 19.73 13.39 17.85Z\"/><path d=\"M14.39 7.19C16.99 3.99 20.79 4.59 21.99 8.79M13.18 8.91C16.58 7.11 18.98 9.11 19.38 12.71\"/><circle cx=\"11.75\" cy=\"7.63\" r=\".75\" fill=\"#4F2632\" stroke=\"none\"/></g></g></svg>"};
+var T = {
+  th: { comp_h: 'ชิมฟรีได้ทุกรส', comp_s: 'ทุกรสในร้านตั้งไว้ให้ลอง ชิมซ้ำได้จนกว่าจะพอใจ', comp_m: 'โปรโมชันอื่นๆ ที่หน้าร้าน', rv_h: 'Leave a note.', rv_q: 'ถ้ารสนั้นยังอยู่กับคุณ — เขียนถึงมันบน Google', rv_btn: 'Leave a note ›', rv_pill: 'Leave a note', sub_en: 'Today, at the counter.', sub: 'เจลาโต้และซอร์เบต์ที่มีวันนี้ — ชิมก่อนได้ที่หน้าร้าน', all: 'ทั้งหมด', vegan_f: 'วีแกน', soldout: 'หมดแล้ววันนี้', taste: ['หวาน', 'เค็ม', 'เปรี้ยว', 'ขม'],
+    per: 'ต่อถ้วย', more: 'อ่านเรื่องราว ›', deals: 'ราคาพิเศษ', ing: 'ส่วนผสมหลัก', story: 'เรื่องราว', close: 'ปิด',
+    av_btn: 'แพ้อาหาร / วีแกน', av_title: 'คุณแพ้อะไร หรือทานแบบไหน?', av_pick: 'เลือกได้มากกว่า 1 อย่าง', av_apply: 'แสดงรสที่ทานได้', av_clear: 'ล้าง',
+    av_now: 'กำลังเลี่ยง:', av_edit: 'แก้ไข', ok_sec: 'ทานได้', bad_sec: 'มีส่วนผสมที่คุณเลี่ยง', has: 'มี', not_vegan: 'ไม่ใช่วีแกน', av_warn: 'ไม่เหมาะกับคุณ:',
+    ask_title: 'แพ้อาหาร หรือทานวีแกนไหม?', ask_sub: 'เลือกสิ่งที่ต้องเลี่ยง เราจะแยกรสที่ทานได้ไว้ให้ก่อน เลือกได้หลายอย่าง', ask_none: 'ไม่มี ดูเมนูทั้งหมด', flav: ['รส', 'รส'],
+    churn: 'ปั่นสดวันนี้ · ทานที่ร้านเท่านั้น', last1: 'ถ้วยสุดท้าย', lastn: 'เหลือ {n} ถ้วยสุดท้าย', few: 'เหลืออีกไม่กี่ถ้วย', back: 'It’s back',
+    take: 'กลับบ้านได้อีก {n} ถ้วย', take_few: 'กลับบ้านได้อีกไม่กี่ถ้วย',
+    low: 'ใกล้หมด', today: 'วันนี้มี', today_u: 'รส', low_n: 'ใกล้หมด', show_all: 'ดูทุกรสของร้าน', show_today: 'ดูเฉพาะรสที่มีวันนี้', none_today: 'วันนี้รสหมดแล้ว',
+    av_note: 'ข้อมูลจากส่วนผสมหลัก ในครัวอาจมีการปนเปื้อนข้ามกัน หากแพ้รุนแรงโปรดแจ้งพนักงานทุกครั้ง',
+    bell: 'ถึงหน้าบ้านแล้วกดกริ่งได้เลย — ถ้าเงียบ กดอีกครั้ง', allergy_note: 'ข้อมูลสารก่อภูมิแพ้เป็นส่วนผสมหลัก หากแพ้อาหาร โปรดแจ้งพนักงานก่อนสั่ง', updated: 'อัปเดต', none: 'ยังไม่มีรสที่แสดงตอนนี้', other: 'English',
+    a: { vegan: 'วีแกน', soy: 'ถั่วเหลือง', lactose: 'นม', fish: 'ปลา', egg: 'ไข่', gluten: 'กลูเตน', nuts: 'ถั่ว', pork: 'หมู', alcohol: 'แอลกอฮอล์' } },
+  en: { comp_h: 'Complimentary tasting across all flavours', comp_s: 'Every flavour is here to try, as many times as you need.', comp_m: 'More offers in store', rv_h: 'Leave a note.', rv_q: 'If a flavour stayed with you — write about it on Google.', rv_btn: 'Leave a note ›', rv_pill: 'Leave a note', sub_en: 'Today, at the counter.', sub: 'Gelato and sorbet — taste first at the house.', all: 'All', vegan_f: 'Vegan', soldout: 'Gone for today', taste: ['Sweet', 'Salty', 'Sour', 'Bitter'],
+    per: 'per cup', more: 'Read the story ›', deals: 'Special price', ing: 'Main ingredients', story: 'The story', close: 'Close',
+    av_btn: 'Allergies / vegan', av_title: 'What do you avoid?', av_pick: 'Pick one or more', av_apply: 'Show what I can eat', av_clear: 'Clear',
+    av_now: 'Avoiding:', av_edit: 'Edit', ok_sec: 'Suitable for you', bad_sec: 'Contains what you avoid', has: 'Contains', not_vegan: 'Not vegan', av_warn: 'Not suitable for you:',
+    ask_title: 'Anything you avoid?', ask_sub: 'Pick what you avoid and we will set the flavours you can eat first. Pick one or more.', ask_none: 'Nothing, show the full menu', flav: ['flavour', 'flavours'],
+    churn: 'Churned today · dine-in only', last1: 'Last cup', lastn: 'Last {n} cups', few: 'Last few', back: 'It’s back',
+    take: 'Only {n} cups left to take home', take_few: 'Only a few cups left to take home',
+    low: 'Almost gone', today: 'Today', today_u: 'flavours', low_n: 'Almost gone', show_all: 'See every flavour we make', show_today: 'Show only today’s flavours', none_today: 'Everything is gone for today',
+    av_note: 'Based on main ingredients. Cross-contact can happen in our kitchen; if your allergy is severe, always tell our staff.',
+    bell: 'At the door, ring — and if it stays quiet, ring again.', allergy_note: 'Allergen info covers the main ingredients. If you have a food allergy, please tell our staff before ordering.', updated: 'Updated', none: 'Nothing at the counter right now', other: 'ไทย',
+    a: { vegan: 'Vegan', soy: 'Soy', lactose: 'Lactose', fish: 'Fish', egg: 'Egg', gluten: 'Gluten', nuts: 'Nuts', pork: 'Pork', alcohol: 'Alcohol' } }
+};
+var lang = 'th', filter = 'all', open = '', avoid = [], picking = null, asking = false, showAll = false;
+// Small hourglass beside flavours that are almost gone (server sends p.low, never the stock number).
+var HOURGLASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2"/></svg>';
+var ASK_KEY = 'yp_menu_asked', ASK_HOURS = 12;
+try { avoid = JSON.parse(localStorage.getItem('yp_menu_avoid') || '[]') || []; } catch (e) { avoid = []; }
+try { lang = localStorage.getItem('yp_menu_lang') || (/^th/i.test(navigator.language) ? 'th' : 'en'); } catch (e) {}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return '฿' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function alName(c) {
+  var a = (DATA.allergens || []).filter(function (x) { return x.code === c; })[0];
+  return a ? (lang === 'th' ? a.th : a.en) : (T[lang].a[c] || c);
+}
+// Which of the guest's "avoid" choices this flavour hits ([] = fine for them).
+function hitLabel(c) { return c === 'vegan' ? T[lang].not_vegan : alName(c); }
+function hits(p) { return avoid.filter(function (c) { return c === 'vegan' ? !p.vegan : p.allergens.indexOf(c) >= 0; }); }
+function saveAvoid() { try { localStorage.setItem('yp_menu_avoid', JSON.stringify(avoid)); localStorage.setItem(ASK_KEY, String(Date.now())); } catch (e) {} asking = false; }
+// The allergy question pops up on arrival unless this guest answered it in the last ASK_HOURS hours.
+function askedLately() { try { return Date.now() - Number(localStorage.getItem(ASK_KEY) || 0) < ASK_HOURS * 3600e3; } catch (e) { return false; } }
+
+// Card teaser: the "how does it taste" part of the story (or its first part), one paragraph; CSS keeps it to 3 lines.
+function teaser(s) {
+  var lines = String(s || '').trim().split('\n');
+  if (!lines[0]) return '';
+  var head = function (l) { l = l.trim(); return l.length <= 40 && /(\?|ชวนให้ลอง|Try it)$/.test(l); };
+  var start = -1;
+  for (var i = 0; i < lines.length; i++) if (/^(รสชาติเป็นยังไง|What does it taste like)\?/i.test(lines[i].trim())) { start = i + 1; break; }
+  if (start < 0) start = head(lines[0]) ? 1 : 0;
+  var out = [];
+  for (var j = start; j < lines.length; j++) { if (j > start && head(lines[j])) break; if (lines[j].trim()) out.push(lines[j].trim()); }
+  return out.join(' ');
+}
+
+function dots(v) {
+  var out = '';
+  for (var i = 1; i <= 5; i++) out += '<i class="' + (v >= i ? 'f' : (v >= i - 0.5 ? 'h' : '')) + '"></i>';
+  return '<div class="dots">' + out + '</div>';
+}
+
+function parts(p) {
+  var t = T[lang];
+  var main = lang === 'th' ? (p.name_th || p.name_en) : (p.name_en || p.name_th);
+  var second = lang === 'th' ? p.name_en : p.name_th;
+  if (second === main) second = '';
+  var pick = function (th, en) { return lang === 'th' ? (th || en) : (en || th); };
+  var tags = (p.vegan ? ['vegan'] : []).concat(p.allergens.filter(function (a) { return a !== 'vegan'; }));
+  var icons = tags.map(function (a) {
+    return '<div class="ic' + (hits(p).indexOf(a) >= 0 ? ' hit' : '') + '">' + (ICONS[a] ? '<span class="svg">' + ICONS[a] + '</span>' : '') + '<small>' + esc(alName(a)) + '</small></div>';
+  }).join('');
+  var taste = p.taste.length === 4 && p.taste.some(function (x) { return x > 0; }) ?
+    '<div class="taste">' + t.taste.map(function (k, i) { return '<span>' + k + '</span>' + dots(p.taste[i]); }).join('') + '</div>' : '';
+  var ing = pick(p.ingredients_th, p.ingredients_en);
+  var tz = teaser(lang === 'th' ? p.story_th : p.story_en) || ing || teaser(lang === 'th' ? p.story_en : p.story_th);
+  return { main: main, second: second, ing: ing, tz: tz, tp: pick(p.topping_th, p.topping_en),
+    story: pick(p.story_th, p.story_en), icons: icons ? '<div class="icons">' + icons + '</div>' : '', taste: taste,
+    price: '<div class="pr">' + money(p.price) + '<small>' + t.per + '</small></div>',
+    photo: '<div class="ph">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(main) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="none">YOURPLATE</div>') +
+      badge(p, t) +
+      (hits(p).length ? '<span class="wtag">⚠ ' + hits(p).map(function (c) { return esc(hitLabel(c)); }).join(', ') + '</span>' : '') + '</div>' };
+}
+
+// One badge per photo: sold out > churned today > last cups > it's back. A churned flavour with cups left adds a take-home line.
+function badge(p, t) {
+  if (p.sold_out) return '<span class="so">' + t.soldout + '</span>';
+  var n = p.last, cups = n === 'few' ? t.few : n === 1 ? t.last1 : n > 1 ? t.lastn.replace('{n}', n) : '';
+  if (p.churn) return '<span class="lo fresh">' + t.churn + '</span>' +
+    (n ? '<span class="take">' + (n === 'few' ? t.take_few : t.take.replace('{n}', n)) + '</span>' : '');
+  if (cups) return '<span class="lo">' + HOURGLASS + cups + '</span>';
+  if (p.back) return '<span class="lo back">' + t.back + '</span>';
+  return p.low ? '<span class="lo">' + HOURGLASS + t.low + '</span>' : '';
+}
+
+function card(p) {
+  var x = parts(p), t = T[lang];
+  return '<article class="card' + (p.sold_out ? ' out' : '') + (hits(p).length ? ' warn' : '') + '" role="button" tabindex="0" data-open="' + esc(p.sku) + '">' + x.photo +
+    '<div class="body"><div class="top"><div><div class="nm">' + esc(x.main) + '</div>' + (x.second ? '<div class="nm2">' + esc(x.second) + '</div>' : '') + '</div>' +
+    x.price + '</div>' + (x.tz ? '<div class="tz">' + esc(x.tz) + '</div>' : '') + (x.tp ? '<div class="tp">' + esc(x.tp) + '</div>' : '') +
+    x.taste + x.icons + (x.story ? '<div class="more">' + t.more + '</div>' : '') + '</div></article>';
+}
+
+// Story text: blank line = new paragraph; a short first line ending in '?' (or 'ชวนให้ลอง') is a section heading.
+// Filter chip label: Thai name for the known category groups on the Thai menu.
+var CAT_TH = { 'sorbet': 'ซอร์เบต์', 'chocolate sorbet': 'ช็อกโกแลตซอร์เบต์', 'milk base': 'เบสนม', 'soy base': 'เบสเต้าหู้',
+  'coconut milk base': 'เบสกะทิ', 'durian series': 'ทุเรียน', 'durian': 'ทุเรียน', 'gelato': 'เจลาโต้' };
+function catLabel(c) { var th = CAT_TH[String(c).toLowerCase()]; return lang === 'th' && th ? th : c; }
+
+function storyHtml(s) {
+  return String(s).split(/\n\s*\n/).map(function (par) {
+    var lines = par.split('\n').map(esc);
+    var head = lines.length > 1 && lines[0].length <= 40 && /(\?|ชวนให้ลอง|Try it)\s*$/.test(lines[0]);
+    return '<p>' + (head ? '<span class="sh">' + lines.shift() + '</span><br>' : '') + lines.join('<br>') + '</p>';
+  }).join('');
+}
+
+function detail(p) {
+  var x = parts(p), t = T[lang];
+  return '<div class="ov" data-close><div class="dlg' + (p.sold_out ? ' out' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(x.main) + '">' +
+    '<button class="x" data-close aria-label="' + t.close + '">×</button>' + x.photo +
+    '<div class="body"><div class="top"><div><div class="nm">' + esc(x.main) + '</div>' + (x.second ? '<div class="nm2">' + esc(x.second) + '</div>' : '') + '</div>' + x.price + '</div>' +
+    (hits(p).length ? '<div class="wbox">⚠ ' + t.av_warn + ' ' + hits(p).map(function (c) { return esc(hitLabel(c)); }).join(', ') + '</div>' : '') +
+    (x.story ? '<div><div class="lbl">' + t.story + '</div><div class="story">' + storyHtml(x.story) + '</div></div>' : '') +
+    (x.ing ? '<div><div class="lbl">' + t.ing + '</div><div class="ing">' + esc(x.ing) + '</div>' + (x.tp ? '<div class="tp">' + esc(x.tp) + '</div>' : '') + '</div>' : '') +
+    x.taste + x.icons + '</div></div></div>';
+}
+
+function picker() {
+  var t = T[lang];
+  var opts = (DATA.allergens || []).map(function (a) {
+    var on = picking.indexOf(a.code) >= 0;
+    return '<button class="avopt' + (on ? ' on' : '') + '" data-pick="' + esc(a.code) + '">' +
+      (ICONS[a.code] ? '<span class="svg">' + ICONS[a.code] + '</span>' : '') + esc(lang === 'th' ? a.th : a.en) + '</button>';
+  }).join('');
+  return '<div class="ov" data-close-av><div class="dlg" role="dialog" aria-modal="true"><button class="x" data-close-av aria-label="' + t.close + '">×</button>' +
+    '<div class="body"><div class="nm">' + (asking ? t.ask_title : t.av_title) + '</div><div class="avnote">' + (asking ? t.ask_sub : t.av_pick) + '</div><div class="avlist">' + opts + '</div>' +
+    '<div class="avnote">' + t.av_note + '</div>' +
+    '<div class="acts"><button class="sec2" data-av-clear>' + (asking ? t.ask_none : t.av_clear) + '</button><button class="pri" data-av-apply>' + t.av_apply + '</button></div></div></div></div>';
+}
+
+function render() {
+  var t = T[lang], items = DATA.items || [];
+  // Default: only what is at the counter today; showAll adds the flavours that are gone.
+  var avail = items.filter(function (p) { return !p.sold_out; });
+  var lowN = avail.filter(function (p) { return p.low; }).length;
+  var pool = showAll ? items : avail;
+  var cats = [];
+  pool.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
+  if (filter !== 'all' && cats.indexOf(filter) < 0) filter = 'all';
+  var list = pool.filter(function (p) { return filter === 'all' || p.category === filter; });
+  var today = '<div class="today"><span>' + t.today + ' <b>' + avail.length + '</b> ' + t.today_u + '</span>' +
+    (lowN ? '<span class="lowsum">' + HOURGLASS + t.low_n + ' ' + lowN + '</span>' : '') +
+    (items.length > avail.length ? '<button data-showall>' + (showAll ? t.show_today : t.show_all + ' (' + items.length + ')') + '</button>' : '') + '</div>';
+  var chip = function (k, label) { return '<button class="chip' + (filter === k ? ' on' : '') + '" data-f="' + esc(k) + '">' + esc(label) + '</button>'; };
+  var avbar = '<div class="avbar"><button class="avbtn' + (avoid.length ? ' on' : '') + '" data-av-open>⚠ ' + t.av_btn + '</button>' +
+    (avoid.length ? '<span class="avsum">' + t.av_now + ' <b>' + avoid.map(function (c) { return esc(alName(c)); }).join(', ') + '</b>' +
+      '<button data-av-open>' + t.av_edit + '</button><button data-av-clear-now>' + t.av_clear + '</button></span>' : '') +
+    (DATA.review_url ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
+  var review = DATA.review_url ? '<section class="review"><p class="en">' + t.rv_h + '</p><p>' + t.rv_q + '</p><a href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_btn + '</a></section>' : '';
+  // In stock first, sold out last (order inside each part = sheet sort order).
+  var stockFirst = function (g) { return g.filter(function (p) { return !p.sold_out; }).concat(g.filter(function (p) { return p.sold_out; })); };
+  var grid = function (g, tag) { return '<' + tag + ' class="grid">' + stockFirst(g).map(card).join('') + '</' + tag + '>'; };
+  // "All": one block per category with its own heading; a single category: one grid.
+  var blocks = function (g, tag) {
+    if (filter !== 'all') return grid(g, tag);
+    return cats.concat(['']).map(function (c) {
+      var part = g.filter(function (p) { return (p.category || '') === c; });
+      if (!part.length) return '';
+      var other = lang === 'th' ? c : (CAT_TH[String(c).toLowerCase()] || '');
+      return (c ? '<div class="cathead"><h2>' + esc(catLabel(c)) + '</h2><small>' + (other && other !== catLabel(c) ? esc(other) + ' · ' : '') + part.length + ' ' + t.flav[part.length === 1 ? 0 : 1] + '</small></div>' : '') + grid(part, tag);
+    }).join('');
+  };
+  var body;
+  if (!list.length) body = '<p class="empty">' + (items.length ? t.none_today : t.none) + '</p>';
+  else if (!avoid.length) body = blocks(list, 'main');
+  else {
+    var ok = list.filter(function (p) { return !hits(p).length; }), bad = list.filter(function (p) { return hits(p).length; });
+    body = '<div class="sec ok">✓ ' + t.ok_sec + ' (' + ok.length + ')</div>' +
+      (ok.length ? blocks(ok, 'main') : '<p class="empty">' + t.none + '</p>') +
+      (bad.length ? '<div class="sec bad">⚠ ' + t.bad_sec + ' (' + bad.length + ')</div>' + blocks(bad, 'div') : '');
+  }
+  document.documentElement.lang = lang;
+  document.getElementById('app').innerHTML =
+    '<section class="comp" lang="' + lang + '"><h2>' + t.comp_h + '</h2><p>' + t.comp_s + '</p><small>' + t.comp_m + '</small></section>' +
+    '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1><div class="sub"><span class="en">' + t.sub_en + '</span>' + t.sub + '</div>' +
+    '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
+    '<nav class="chips">' + chip('all', t.all) + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
+    ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
+    today + body + review + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
+  var sel = items.filter(function (p) { return p.sku === open; })[0];
+  if (sel) document.getElementById('app').insertAdjacentHTML('beforeend', detail(sel));
+  if (picking) document.getElementById('app').insertAdjacentHTML('beforeend', picker());
+  document.body.style.overflow = sel || picking ? 'hidden' : '';
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (b && b.hasAttribute('data-av-open')) { asking = false; picking = avoid.slice(); render(); return; }
+  if (b && b.hasAttribute('data-pick')) {
+    var c = b.getAttribute('data-pick'), i = picking.indexOf(c);
+    if (i >= 0) picking.splice(i, 1); else picking.push(c);
+    render(); return;
+  }
+  if (b && b.hasAttribute('data-av-apply')) { avoid = picking; picking = null; saveAvoid(); render(); window.scrollTo(0, 0); return; }
+  if (b && (b.hasAttribute('data-av-clear') || b.hasAttribute('data-av-clear-now'))) { avoid = []; picking = null; saveAvoid(); render(); return; }
+  if (e.target.hasAttribute('data-close-av')) { if (asking) saveAvoid(); picking = null; render(); }
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-lang')) { lang = lang === 'th' ? 'en' : 'th'; try { localStorage.setItem('yp_menu_lang', lang); } catch (x) {} render(); }
+  if (b.hasAttribute('data-showall')) { showAll = !showAll; render(); }
+  if (b.hasAttribute('data-f')) { filter = b.getAttribute('data-f'); render(); var n = document.querySelector('.chips'); if (n && n.getBoundingClientRect().top < 0) n.scrollIntoView(); }
+});
+document.addEventListener('click', function (e) {
+  var c = e.target.closest('[data-open]');
+  if (c) { open = c.getAttribute('data-open'); render(); return; }
+  if (e.target.hasAttribute('data-close')) { open = ''; render(); }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && open) { open = ''; render(); }
+  else if (e.key === 'Escape' && picking) { if (asking) saveAvoid(); picking = null; render(); }
+  var c = e.target.closest && e.target.closest('[data-open]');
+  if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open = c.getAttribute('data-open'); render(); }
+});
+// On arrival ask about allergies / vegan straight away, unless this guest already has choices saved
+// or answered within ASK_HOURS. &avoid=1 (LINE greeting, allergy sign) always asks when nothing is saved.
+if (!avoid.length && (OPTS.avoid || !askedLately())) { picking = []; asking = true; }
+render();
+// Count the visit per source (&src=…). Runs after the page is shown; a failure is ignored.
+try { if (window.google && google.script && google.script.run) google.script.run.menuView(OPTS.src || 'direct'); } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyr09us5ZtuutO8zZMu3hPJZpN8xggzKYS6W-uJcoHl2h3PXbCTsiTZcjyHwa2mTEdopA/exec';
+  var q = new URLSearchParams(location.search), src = q.get('src') || 'preview';
+  var ld = document.getElementById('ld');
+  function start(j) {
+    DATA = j.data; OPTS = { avoid: q.get('avoid') === '1', src: src, closed: j.closed || null };
+    ld.classList.add('out'); setTimeout(function () { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 500);
+    var s = document.createElement('script'); s.text = document.getElementById('appjs').textContent; document.body.appendChild(s);
+    // Count the visit per source, after the menu is on screen; a failure is ignored.
+    try { fetch(API + '?api=view&src=' + encodeURIComponent(src), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {}
+  }
+  function fail() {
+    ld.innerHTML = '<div class="ldw"><span>yourplate.bkk</span></div><div class="ldt">โหลดเมนูไม่สำเร็จ · Could not load the menu</div>' +
+      '<button class="ldb" onclick="location.reload()">ลองอีกครั้ง · Try again</button>';
+  }
+  function load(n) {
+    fetch(API + '?api=menu', { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(start, function () { if (n > 0) setTimeout(function () { load(n - 1); }, 1200); else fail(); });
+  }
+  load(1);
+})();
+</script>
+</body>
+</html>
