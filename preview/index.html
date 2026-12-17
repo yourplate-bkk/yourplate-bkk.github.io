@@ -215,6 +215,8 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 @keyframes ypCycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes ypBlink{50%{opacity:.8}}
 .btab{position:fixed;right:0;top:46%;z-index:40;display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--bg);border:0;border-radius:4px 0 0 4px;padding:12px 8px;font:400 12px/1 "Marcellus","Anuphan",serif;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 3px 10px rgba(79,38,50,.25);animation:ypDrift 9s ease-in-out infinite;cursor:pointer}
+.btab #btabt span{display:inline-block;animation:ypTabWave 4.2s ease-in-out infinite}
+@keyframes ypTabWave{0%,40%,100%{transform:none}20%{transform:translateX(-4px)}}
 .btab svg{width:15px;height:15px;transform:rotate(270deg);animation:ypRing 6s ease-in-out infinite}
 @keyframes ypDrift{0%,100%{top:46%;right:0}50%{top:calc(46% - 18px);right:3px}}
 @keyframes ypRing{0%,88%,100%{transform:rotate(270deg)}90%{transform:rotate(285deg)}92%{transform:rotate(255deg)}94%{transform:rotate(280deg)}96%{transform:rotate(270deg)}}
@@ -230,7 +232,7 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .bsh .mo:lang(th){letter-spacing:.08em}
 .bsh .x{position:absolute;top:8px;right:14px;font-style:normal;font-size:22px;color:var(--muted)}
 .bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg{animation:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg,.btab #btabt span{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -254,7 +256,8 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
   function paint(l) {
     var c = C[l] || C.en, ld = document.getElementById('ldl');
     if (ld && !ld.firstChild) ld.innerHTML = c.load.map(function (x) { return '<p>' + x + '</p>'; }).join('');
-    document.getElementById('btabt').textContent = c.tab;
+    // Letters wave one after another, like .bkk on the loading screen, only slower.
+    document.getElementById('btabt').innerHTML = c.tab.split('').map(function (ch, i) { return ch === ' ' ? ' ' : '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + ch + '</span>'; }).join('');
     document.getElementById('bshin').innerHTML = '<h3>' + c.sh[0] + '</h3><p>' + c.sh[1] + '</p><p>' + c.sh[2] + '</p><small class="mo">' + c.sh[3] + '</small><i class="x">' + c.sh[4] + '</i>';
   }
   paint(L);
