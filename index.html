@@ -231,6 +231,49 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .bsh .x{position:absolute;top:8px;right:14px;font-style:normal;font-size:22px;color:var(--muted)}
 .bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg,.btab #btabt span{animation:none!important;opacity:1}}
+/* Contact + links (2026-12-17) */
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--brand);background:var(--brand);color:var(--bg);font:400 15px/1 "Marcellus","Anuphan",serif;letter-spacing:.04em}
+.cta i,.open i{width:7px;height:7px;border-radius:50%;background:#b9aea6;flex:none}
+.cta.on i,.open.on i{background:#7fb07f}
+.open{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.csh{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(45,43,43,.25)}
+.csh.on{display:flex}
+.csh .visit{position:relative;width:min(560px,calc(100% - 24px));max-height:86vh;overflow:auto;margin:0 0 14px;padding:20px 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.csh .x{position:absolute;top:6px;right:10px;font-size:24px;color:var(--muted);padding:4px 8px}
+.visit h2{margin:0 0 4px;font:400 26px/1.2 "Marcellus","Anuphan",serif;color:var(--brand)}
+.visit .vt{margin:0 0 14px;font-size:15px;font-weight:300;color:var(--ink)}
+.visit ul{list-style:none;margin:0;padding:0}
+.visit li a,.visit li button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;border-bottom:1px solid var(--line);color:var(--brand);text-decoration:none;font:400 16px/1.3 "Marcellus","Anuphan",serif;text-align:left;padding:0}
+.visit li span{font:400 13px/1.3 "Anuphan",sans-serif;color:var(--muted)}
+/* Churned today chip + pop-up (2026-12-18) */
+.chip.fr{display:inline-flex;align-items:center;gap:7px;border-color:var(--ink);color:var(--ink)}
+.chip.fr i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.chip.fr.on{background:var(--ink);color:var(--bg)}
+.chip.fr.on i{background:var(--bg)}
+.chp{position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(45,43,43,.35)}
+.chp .in{position:relative;width:min(400px,100%);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:26px 22px 22px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.chp .x{position:absolute;top:6px;right:10px;font-size:24px;color:var(--muted);padding:4px 8px}
+.chp .tg{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;padding:4px 10px;border-radius:3px;letter-spacing:.04em}
+.chp h2{margin:14px 0 12px;font:400 26px/1.2 "Marcellus","Anuphan",serif;color:var(--brand)}
+.chp ul{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--line)}
+.chp li button{display:block;width:100%;padding:11px 4px;border-bottom:1px solid var(--line);font:400 19px/1.3 "Marcellus","Anuphan",serif;color:var(--brand)}
+.chp li small{display:block;font:300 13px/1.3 "Anuphan",sans-serif;color:var(--muted)}
+.chp p{margin:0 0 16px;font-size:13px;color:var(--muted)}
+.chp .cta{justify-content:center}
+/* Churned today: slow light sweep (2026-12-18) */
+.lo.fresh,.chip.fr,.chp .tg{overflow:hidden;isolation:isolate}
+.chip.fr,.chp .tg{position:relative}
+.lo.fresh{padding-left:20px}
+.lo.fresh::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--gold);animation:ypBreath 2.8s ease-in-out infinite}
+.lo.fresh::after,.chip.fr::after,.chp .tg::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(249,207,66,.0) 20%,rgba(249,207,66,.38) 50%,rgba(249,207,66,0) 80%,transparent 100%);
+  animation:ypSweep 4.5s ease-in-out infinite}
+.lo.fresh::after,.chp .tg::after{z-index:0;mix-blend-mode:screen}
+.chip.fr::after{animation-delay:.6s}
+.chip.fr i{animation:ypBreath 2.8s ease-in-out infinite}
+@keyframes ypSweep{0%{left:-60%}45%,100%{left:120%}}
+@keyframes ypBreath{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.lo.fresh::before,.lo.fresh::after,.chip.fr::after,.chip.fr i,.chp .tg::after{animation:none}.lo.fresh::after,.chip.fr::after,.chp .tg::after{display:none}}
 </style>
 </head>
 <body>
@@ -264,6 +307,19 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
   document.getElementById('btab').addEventListener('click', function () { document.getElementById('bsh').classList.add('on'); });
   document.getElementById('bsh').addEventListener('click', function () { this.classList.remove('on'); });
 })();
+</script>
+<script>
+// Share this menu (2026-12-17): the phone's share sheet, or copy the link.
+document.addEventListener('click', function (e) {
+  var t = e.target, sh = document.querySelector('[data-csh]');
+  if (t.closest && t.closest('[data-contact]')) { if (sh) sh.classList.add('on'); return; }
+  if (sh && (t === sh || (t.closest && t.closest('[data-cclose]')))) { sh.classList.remove('on'); return; }
+  var b = t.closest && t.closest('[data-share]'); if (!b) return;
+  var url = 'https://yourplate-bkk.github.io/?src=share', th = document.documentElement.lang === 'th';
+  if (navigator.share) { navigator.share({ title: 'YourPlate', url: url }).catch(function () {}); return; }
+  var done = function () { var sp = b.querySelector('span'); if (sp) sp.textContent = th ? 'คัดลอกลิงก์แล้ว' : 'Link copied'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('', url); }); else prompt('', url);
+});
 </script>
 <script>var DATA = null, OPTS = null;</script>
 <script type="text/plain" id="appjs">
@@ -329,7 +385,8 @@ function teaser(s) {
 
 function dots(v) {
   var out = '';
-  for (var i = 1; i <= 5; i++) out += '<i class="' + (v >= i ? 'f' : (v >= i - 0.5 ? 'h' : '')) + '"></i>';
+  for (var i = 1; i <= 5; i++) { var fr = Math.max(0, Math.min(1, (+v || 0) - (i - 1)));
+    out += fr >= 1 ? '<i class="f"></i>' : fr > 0 ? '<i style="background:linear-gradient(90deg,var(--brand) ' + Math.round(fr * 100) + '%,var(--line) ' + Math.round(fr * 100) + '%)"></i>' : '<i></i>'; }
   return '<div class="dots">' + out + '</div>';
 }
 
@@ -412,6 +469,43 @@ function picker() {
     '<div class="acts"><button class="sec2" data-av-clear>' + (asking ? t.ask_none : t.av_clear) + '</button><button class="pri" data-av-apply>' + t.av_apply + '</button></div></div></div></div>';
 }
 
+
+var CHT = {
+  th: { chip: 'ปั่นสดวันนี้', h: 'อร่อยที่สุดวันนี้', m: 'ทานที่ร้านเท่านั้น · ถึง 21:00', go: 'ดูรสปั่นสด' },
+  en: { chip: 'Churned today', h: 'At its best today.', m: 'Dine-in only · until 21:00', go: 'See them' }
+};
+function chpKey(list) { var d = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); return d + ':' + list.map(function (p) { return p.sku; }).join(','); }
+function churnPop(list) {
+  var old = document.getElementById('chp');
+  if (!list.length || picking || open || window.CHP_DONE) { if (old) old.remove(); return; }
+  try { if (localStorage.getItem('yp_churn_seen') === chpKey(list)) return; } catch (e) {}
+  var c = CHT[lang], th = lang === 'th';
+  var names = list.map(function (p) { var a = th ? (p.name_th || p.name_en) : (p.name_en || p.name_th), b = th ? p.name_en : p.name_th;
+    return '<li><button type="button" data-chopen="' + esc(p.sku) + '">' + esc(a) + (b && b !== a ? '<small>' + esc(b) + '</small>' : '') + '</button></li>'; }).join('');
+  var html = '<div class="in" role="dialog" aria-label="' + c.chip + '"><button type="button" class="x" data-chx aria-label="close">×</button>' +
+    '<span class="tg">' + c.chip + '</span><h2>' + c.h + '</h2><ul>' + names + '</ul><p>' + c.m + '</p>' +
+    '<button type="button" class="cta" data-chgo>' + c.go + '</button></div>';
+  if (!old) { old = document.createElement('div'); old.id = 'chp'; old.className = 'chp'; document.body.appendChild(old); }
+  old.innerHTML = html;
+}
+function chpDone(list) { window.CHP_DONE = true; try { localStorage.setItem('yp_churn_seen', chpKey(list)); } catch (e) {} var o = document.getElementById('chp'); if (o) o.remove(); }
+document.addEventListener('click', function (e) {
+  var t = e.target, list = (DATA && DATA.items || []).filter(function (p) { return p.churn && !p.sold_out; });
+  var b = t.closest && t.closest('[data-chopen],[data-chgo],[data-chx]');
+  if (b) {
+    e.stopPropagation(); chpDone(list);
+    if (b.hasAttribute('data-chgo')) { filter = '_churn'; showAll = false; render(); window.scrollTo(0, 0); }
+    else if (b.hasAttribute('data-chopen')) { open = b.getAttribute('data-chopen'); render(); }
+    return;
+  }
+  if (t.id === 'chp') { chpDone(list); return; }
+  var l = t.closest && t.closest('[data-line]');
+  if (l && /Android/i.test(navigator.userAgent)) {
+    e.preventDefault();
+    location.href = 'intent://ti/p/@ucu9786i#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=' + encodeURIComponent(l.href) + ';end';
+  }
+}, true);
+
 function render() {
   var t = T[lang], items = DATA.items || [];
   // Default: only what is at the counter today; showAll adds the flavours that are gone.
@@ -420,16 +514,42 @@ function render() {
   var pool = showAll ? items : avail;
   var cats = [];
   pool.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
-  if (filter !== 'all' && cats.indexOf(filter) < 0) filter = 'all';
-  var list = pool.filter(function (p) { return filter === 'all' || p.category === filter; });
+  var churned = items.filter(function (p) { return p.churn && !p.sold_out; });
+  if (filter !== 'all' && !(filter === '_churn' && churned.length) && cats.indexOf(filter) < 0) filter = 'all';
+  var list = pool.filter(function (p) { return filter === 'all' || (filter === '_churn' ? p.churn && !p.sold_out : p.category === filter); });
   var today = '<div class="today"><span>' + t.today + ' <b>' + avail.length + '</b> ' + t.today_u + '</span>' +
     (lowN ? '<span class="lowsum">' + HOURGLASS + t.low_n + ' ' + lowN + '</span>' : '') +
     (items.length > avail.length ? '<button data-showall>' + (showAll ? t.show_today : t.show_all + ' (' + items.length + ')') + '</button>' : '') + '</div>';
   var chip = function (k, label) { return '<button class="chip' + (filter === k ? ' on' : '') + '" data-f="' + esc(k) + '">' + esc(label) + '</button>'; };
+  // Contact + links (2026-12-17): the menu doubles as the shop's link page (replaces linktr.ee).
+  var TH = lang === 'th', OA = '@ucu9786i', PID = 'ChIJmR0-VXSX4jARCGXDRL9USV4';
+  var LK = { grab: 'https://r.grab.com/o/ve63Unyi', map: 'https://www.google.com/maps/search/?api=1&query=YourPlate.bkk&query_place_id=' + PID,
+    line: 'https://line.me/R/ti/p/' + OA, pre: 'https://line.me/R/oaMessage/' + OA + '/?' + encodeURIComponent(TH ? 'ขอสั่งล่วงหน้า แล้วมารับที่ร้าน' : 'I would like to pre-order for pickup'),
+    ig: 'https://www.instagram.com/yourplate.bkk/', fb: 'https://www.facebook.com/yourplate.bkk', rv: 'https://search.google.com/local/writereview?placeid=' + PID };
+  var bk = new Date(Date.now() + 7 * 3600e3), hr = bk.getUTCHours() + bk.getUTCMinutes() / 60, isOpen = hr >= 7 && hr < 21 && !(OPTS && OPTS.closed);
+  var openTxt = isOpen ? (TH ? 'เปิดอยู่ · ถึง 21:00' : 'Open now · until 21:00') : (TH ? 'ปิดอยู่ · เปิด 07:00' : 'Closed now · opens 7:00');
+  var ext = ' target="_blank" rel="noopener"';
+  var go = '<button type="button" class="cta' + (isOpen ? ' on' : '') + '" data-contact><i></i>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</button>';
+  var visit = '<div class="csh" data-csh><div class="visit"><button type="button" class="x" data-cclose aria-label="close">×</button><h2>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</h2>' +
+    '<div class="open' + (isOpen ? ' on' : '') + '"><i></i>' + openTxt + '</div>' +
+    '<p class="vt">' + (TH ? 'ซอยบางแวก 128 · บางแค · กรุงเทพฯ<br>เปิดทุกวัน 07:00–21:00' : 'Soi Bang Waek 128 · Bang Khae · Bangkok<br>Open daily 7:00–21:00') + '</p>' +
+    '<ul>' +
+    '<li><a href="' + LK.map + '"' + ext + '>' + (TH ? 'เส้นทางไปร้าน' : 'Directions') + '<span>Google Maps</span></a></li>' +
+    '<li><a href="' + LK.pre + '"' + ext + '>' + (TH ? 'สั่งล่วงหน้า แล้วมารับที่ร้าน' : 'Pre-order for pickup') + '<span>LINE</span></a></li>' +
+    '<li><a href="' + LK.grab + '"' + ext + '>' + (TH ? 'สั่งเดลิเวอรี' : 'Delivery') + '<span>GrabFood</span></a></li>' +
+    '<li><a href="tel:+66863088229">' + (TH ? 'โทร' : 'Call') + '<span>086 308 8229</span></a></li>' +
+    '<li><a href="tel:+66819102097">' + (TH ? 'โทร' : 'Call') + '<span>081 910 2097</span></a></li>' +
+    '<li><a href="tel:+66945384158">' + (TH ? 'เบอร์สำรอง' : 'Backup line') + '<span>094 538 4158</span></a></li>' +
+    '<li><a href="' + LK.line + '" data-line>' + (TH ? 'เพิ่มเพื่อน LINE' : 'Add us on LINE') + '<span>' + OA + '</span></a></li>' +
+    '<li><a href="' + LK.ig + '"' + ext + '>Instagram<span>@yourplate.bkk</span></a></li>' +
+    '<li><a href="' + LK.fb + '"' + ext + '>Facebook<span>yourplate.bkk</span></a></li>' +
+    '<li><a href="' + LK.rv + '"' + ext + '>' + (TH ? 'รีวิวบน Google' : 'Review on Google') + '<span>Google Maps</span></a></li>' +
+    '<li><button type="button" data-share>' + (TH ? 'ส่งเมนูให้เพื่อน' : 'Share this menu') + '<span>' + (TH ? 'แชร์ลิงก์' : 'Send the link') + '</span></button></li>' +
+    '</ul></div></div>';
   var avbar = '<div class="avbar"><button class="avbtn' + (avoid.length ? ' on' : '') + '" data-av-open>⚠ ' + t.av_btn + '</button>' +
     (avoid.length ? '<span class="avsum">' + t.av_now + ' <b>' + avoid.map(function (c) { return esc(alName(c)); }).join(', ') + '</b>' +
       '<button data-av-open>' + t.av_edit + '</button><button data-av-clear-now>' + t.av_clear + '</button></span>' : '') +
-    (false ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
+    go + (false ? '<a class="revpill" href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_pill + '</a>' : '') + '</div>';
   var review = DATA.review_url ? '<section class="review"><p class="en">' + t.rv_h + '</p><p>' + t.rv_q + '</p><a href="' + esc(DATA.review_url) + '" target="_blank" rel="noopener">' + t.rv_btn + '</a></section>' : '';
   // In stock first, sold out last (order inside each part = sheet sort order).
   var stockFirst = function (g) { return g.filter(function (p) { return !p.sold_out; }).concat(g.filter(function (p) { return p.sold_out; })); };
@@ -457,13 +577,14 @@ function render() {
   document.getElementById('app').innerHTML =
         '<header><div class="cap">Fine dessert · Bangkok</div><h1>YourPlate</h1>' +
     '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
-    '<nav class="chips">' + chip('all', t.all) + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
+    '<nav class="chips">' + chip('all', t.all) + (churned.length ? '<button class="chip fr' + (filter === '_churn' ? ' on' : '') + '" data-f="_churn"><i></i>' + CHT[lang].chip + ' ' + churned.length + '</button>' : '') + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
     ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
-    today + body + review + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
+    today + body + review + visit + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
   var sel = items.filter(function (p) { return p.sku === open; })[0];
   if (sel) document.getElementById('app').insertAdjacentHTML('beforeend', detail(sel));
   if (picking) document.getElementById('app').insertAdjacentHTML('beforeend', picker());
   document.body.style.overflow = sel || picking ? 'hidden' : '';
+  churnPop(churned);
 }
 
 document.addEventListener('click', function (e) {
