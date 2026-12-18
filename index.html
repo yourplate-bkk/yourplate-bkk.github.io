@@ -230,7 +230,6 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .bsh .mo:lang(th){letter-spacing:.08em}
 .bsh .x{position:absolute;top:8px;right:14px;font-style:normal;font-size:22px;color:var(--muted)}
 .bsh small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.ldw *,.ldr,.ldl p,.ldd s,.btab,.btab svg,.btab #btabt span{animation:none!important;opacity:1}}
 /* Contact + links (2026-12-17) */
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--brand);background:var(--brand);color:var(--bg);font:400 15px/1 "Marcellus","Anuphan",serif;letter-spacing:.04em}
 .cta i,.open i{width:7px;height:7px;border-radius:50%;background:#b9aea6;flex:none}
@@ -273,7 +272,19 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
 .chip.fr i{animation:ypBreath 2.8s ease-in-out infinite}
 @keyframes ypSweep{0%{left:-60%}45%,100%{left:120%}}
 @keyframes ypBreath{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){.lo.fresh::before,.lo.fresh::after,.chip.fr::after,.chip.fr i,.chp .tg::after{animation:none}.lo.fresh::after,.chip.fr::after,.chp .tg::after{display:none}}
+/* Phone fix (2026-12-18) */
+.btab{z-index:15}
+.chip.fr{flex:none}
+.lo.fresh em{font-style:normal}
+.lo.fresh .ft{white-space:nowrap}
+.ph:has(.wtag) .take{bottom:auto;top:48px}
+@media (max-width:600px){
+  .card .lo.fresh .ft>span{display:block;line-height:1.35}
+  .card .lo.fresh em{display:none}
+  .card .lo.fresh::before{top:14px}
+  .card .take{left:8px;right:8px;width:fit-content;font-size:10.5px;line-height:1.35;padding:3px 7px}
+  .card .ph:has(.wtag) .take{top:48px}
+}
 </style>
 </head>
 <body>
@@ -416,7 +427,7 @@ function parts(p) {
 function badge(p, t) {
   if (p.sold_out) return '<span class="so">' + t.soldout + '</span>';
   var n = p.last, cups = n === 'few' ? t.few : n === 1 ? t.last1 : n > 1 ? t.lastn.replace('{n}', n) : '';
-  if (p.churn) return '<span class="lo fresh">' + t.churn + '</span>' +
+  if (p.churn) return '<span class="lo fresh"><span class="ft">' + t.churn.split(' · ').map(function (x) { return '<span>' + x + '</span>'; }).join('<em> · </em>') + '</span></span>' +
     (n ? '<span class="take">' + (n === 'few' ? t.take_few : t.take.replace('{n}', n)) + '</span>' : '');
   if (cups) return '<span class="lo">' + HOURGLASS + cups + '</span>';
   if (p.back) return '<span class="lo back">' + t.back + '</span>';
