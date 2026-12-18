@@ -372,7 +372,8 @@ function teaser(s) {
 
 function dots(v) {
   var out = '';
-  for (var i = 1; i <= 5; i++) out += '<i class="' + (v >= i ? 'f' : (v >= i - 0.5 ? 'h' : '')) + '"></i>';
+  for (var i = 1; i <= 5; i++) { var fr = Math.max(0, Math.min(1, (+v || 0) - (i - 1)));
+    out += fr >= 1 ? '<i class="f"></i>' : fr > 0 ? '<i style="background:linear-gradient(90deg,var(--brand) ' + Math.round(fr * 100) + '%,var(--line) ' + Math.round(fr * 100) + '%)"></i>' : '<i></i>'; }
   return '<div class="dots">' + out + '</div>';
 }
 
