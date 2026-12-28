@@ -285,6 +285,7 @@ html[lang=th] .lbl{font-size:12.5px;font-weight:500}
   .card .take{left:8px;right:8px;width:fit-content;font-size:10.5px;line-height:1.35;padding:3px 7px}
   .card .ph:has(.wtag) .take{top:48px}
 }
+.clbar{margin:16px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--brand);font-size:15px;line-height:1.5;text-align:center;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -538,12 +539,18 @@ function render() {
     line: 'https://line.me/R/ti/p/' + OA, pre: 'https://line.me/R/oaMessage/' + OA + '/?' + encodeURIComponent(TH ? 'ขอสั่งล่วงหน้า แล้วมารับที่ร้าน' : 'I would like to pre-order for pickup'),
     ig: 'https://www.instagram.com/yourplate.bkk/', fb: 'https://www.facebook.com/yourplate.bkk', rv: 'https://search.google.com/local/writereview?placeid=' + PID };
   var bk = new Date(Date.now() + 7 * 3600e3), hr = bk.getUTCHours() + bk.getUTCMinutes() / 60, isOpen = hr >= 7 && hr < 21 && !(OPTS && OPTS.closed);
+  // Dated closure (closure_patch.py): shown from `show` until `back`, then gone by itself.
+  var C = { show: '2026-12-28', from: '2026-12-31', to: '2027-01-02', back: '2027-01-03' }, D = bk.toISOString().slice(0, 10);
+  var clSoon = D >= C.show && D < C.back, clNow = D >= C.from && D <= C.to, clEve = hr >= 21 && D === '2026-12-30';
+  if (clNow) isOpen = false;
   var openTxt = isOpen ? (TH ? 'เปิดอยู่ · ถึง 21:00' : 'Open now · until 21:00') : (TH ? 'ปิดอยู่ · เปิด 07:00' : 'Closed now · opens 7:00');
+  if (clNow || clEve) openTxt = TH ? 'ปิดอยู่ · เปิด 3 ม.ค. 07:00' : 'Closed now · opens 3 Jan, 7:00';
+  var clBar = clSoon ? '<div class="clbar">' + (TH ? '31 ธ.ค.–2 ม.ค. เราพักครับ — 3 ม.ค. กดกริ่งได้ตามเดิม 07:00' : 'The door is closed 31 Dec–2 Jan — back 3 Jan, 7:00.') + '</div>' : '';
   var ext = ' target="_blank" rel="noopener"';
   var go = '<button type="button" class="cta' + (isOpen ? ' on' : '') + '" data-contact><i></i>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</button>';
   var visit = '<div class="csh" data-csh><div class="visit"><button type="button" class="x" data-cclose aria-label="close">×</button><h2>' + (TH ? 'ติดต่อเรา' : 'Contact us') + '</h2>' +
     '<div class="open' + (isOpen ? ' on' : '') + '"><i></i>' + openTxt + '</div>' +
-    '<p class="vt">' + (TH ? 'ซอยบางแวก 128 · บางแค · กรุงเทพฯ<br>เปิดทุกวัน 07:00–21:00' : 'Soi Bang Waek 128 · Bang Khae · Bangkok<br>Open daily 7:00–21:00') + '</p>' +
+    '<p class="vt">' + (TH ? 'ซอยบางแวก 128 · บางแค · กรุงเทพฯ<br>เปิดทุกวัน 07:00–21:00' + (clSoon ? '<br>ยกเว้น 31 ธ.ค.–2 ม.ค.' : '') : 'Soi Bang Waek 128 · Bang Khae · Bangkok<br>Open daily 7:00–21:00' + (clSoon ? '<br>except 31 Dec–2 Jan' : '')) + '</p>' +
     '<ul>' +
     '<li><a href="' + LK.map + '"' + ext + '>' + (TH ? 'เส้นทางไปร้าน' : 'Directions') + '<span>Google Maps</span></a></li>' +
     '<li><a href="' + LK.pre + '"' + ext + '>' + (TH ? 'สั่งล่วงหน้า แล้วมารับที่ร้าน' : 'Pre-order for pickup') + '<span>LINE</span></a></li>' +
@@ -590,7 +597,7 @@ function render() {
     '<button class="lang" data-lang>' + t.other + '</button>' + avbar + '</header>' +
     '<nav class="chips">' + chip('all', t.all) + (churned.length ? '<button class="chip fr' + (filter === '_churn' ? ' on' : '') + '" data-f="_churn"><i></i>' + CHT[lang].chip + ' ' + churned.length + '</button>' : '') + cats.map(function (c) { return chip(c, catLabel(c)); }).join('') + '</nav>' +
     ((DATA.deals || []).length ? '<div class="deals"><b>' + t.deals + '</b>' + DATA.deals.map(function (d) { return '<span class="deal">' + esc(lang === 'th' ? d.name_th || d.name_en : d.name_en || d.name_th) + '</span>'; }).join('') + '</div>' : '') +
-    today + body + review + visit + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
+    clBar + today + body + review + visit + '<footer><div class="sign">The bell is shy.</div><div style="margin-bottom:10px">' + t.bell + '</div>' + (avoid.length ? t.av_note : t.allergy_note) + '<br>' + t.updated + ' ' + esc(DATA.updated || '') + '</footer>';
   var sel = items.filter(function (p) { return p.sku === open; })[0];
   if (sel) document.getElementById('app').insertAdjacentHTML('beforeend', detail(sel));
   if (picking) document.getElementById('app').insertAdjacentHTML('beforeend', picker());
